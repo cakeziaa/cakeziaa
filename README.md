@@ -1,4 +1,14 @@
-## Hi there 👋
+#Olá, eu sou a Kézia!
+
+Estudante de Ciência da Computação em transição para a área de dados.
+
+- Mais de 10 anos de experiência em logística e produção farmacêutica.
+- Estudando SQL e análise de dados.
+- Inglês B2.
+- Construindo meus primeiros projetos de portfólio.
+
+  Itapevi, SP
+  LinkedIn: www.linkedin.com/in/kézia-amorim-251753183
 
 <!--
 **cakeziaa/cakeziaa** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
