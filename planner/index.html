@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kézia's Planner</title>
-<meta name="claude:search" content="Planner pessoal com capa de céu estrelado e via láctea e páginas claras em azul-marinho com títulos em serifa. Tem visão anual com metas e progresso por mês, tarefas do mês em calendário com semanas e semanas e dias navegáveis, e controle financeiro com entradas, saídas, gastos fixos, aportes, resgates, despesas por categoria e faturas de cartão. Funciona como agenda, bullet journal ou planilha de orçamento digital.">
+<meta name="claude:search" content="Planner pessoal com capa de céu estrelado e páginas claras e suaves em azul-marinho com títulos em serifa. Abre direto no calendário do mês, estilo agenda, que leva à semana e ao dia, com metas do mês, e tem controle financeiro com entradas, saídas, gastos fixos, aportes, resgates, despesas por categoria e faturas de cartão. Funciona como agenda, bullet journal ou planilha de orçamento digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -142,6 +142,70 @@ textarea{width:100%;min-height:130px;font:inherit;font-size:16px;border-radius:1
 .save i{width:8px;height:8px;border-radius:50%;background:#c9a227}
 .save[data-s=ok] i{background:#2e9e6a}.save[data-s=err] i{background:#b3412f}
 @media(max-width:520px){.hx{display:none}.hero .ring{width:84px;height:84px}.top .btn{padding:0 14px}}
+
+/* suave */
+body{font-size:15px}
+.app{max-width:1000px;padding-top:16px}
+.top{padding-bottom:12px}
+.logo{font-size:18px}
+.btn{min-height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:none}
+.tabs{margin:12px 0 4px}
+.tabs a{min-height:36px;padding:0 14px;font-size:14.5px;border-radius:10px}
+.tabs a[aria-current]{background:var(--blue);color:var(--navy);font-weight:600}
+.ph{align-items:center;margin:16px 0 12px}
+.ph h2{font-size:clamp(22px,2.6vw,28px)}
+.ph p{font-size:14px;margin-top:2px}
+.nav3{gap:6px}
+.nb{min-width:38px;min-height:38px;border-radius:10px;padding:0 12px;font-size:14px;box-shadow:none}
+.hero{padding:16px 20px;border-radius:16px;box-shadow:none;background:#2c4aa0}
+.hero p{font-size:14px}
+.hero .big{font-size:26px}
+.g2{gap:10px;margin-top:10px}
+.tile{padding:14px 16px;border-radius:14px;box-shadow:none;border:1px solid var(--line)}
+.tile.pe,.tile.bl{border-color:transparent}
+.tile p{font-size:13.5px}
+.tile .v{font-size:17px;font-weight:600}
+.tile small{font-size:13px}
+.card{padding:16px 18px;border-radius:16px;box-shadow:none;border:1px solid var(--line);margin-top:12px}
+.ch{margin-bottom:8px}
+.ch h3{font-size:18px}
+.ch p,.ch .muted{font-size:13.5px}
+input,select{min-height:40px;border-radius:10px;padding:6px 12px}
+ul.list li{padding:8px 0;gap:10px;font-size:14.5px}
+input[type=checkbox]{width:18px;height:18px}
+.x{width:30px;height:30px;font-size:17px}
+.tag{font-size:12px}
+.stars{font-size:13px;margin-top:24px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.cal{gap:0;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-template-columns:40px repeat(7,minmax(0,1fr))}
+.cal>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .wd{font-size:12px;padding:8px 0;background:#f7f8fc;font-weight:500}
+.wk{border-radius:0;background:#f7f8fc;font-size:12px;font-weight:600;color:var(--navy)}
+.wk:hover{background:var(--blue)}
+.day{border-radius:0;box-shadow:none;min-height:88px;padding:6px;gap:2px;background:var(--card)}
+.day.out{background:#fafbfd}
+.day .d{font-size:13px}
+.day.today .d{border-radius:999px;padding:0 7px;background:var(--navy)}
+.chip{font-size:11.5px;padding:1px 5px;border-radius:4px}
+.day .hol{font-size:10.5px}
+@media(max-width:700px){.cal{grid-template-columns:30px repeat(7,minmax(0,1fr));gap:0}.day{min-height:52px;padding:4px 2px;border-radius:0}.wk{border-radius:0;font-size:11px}.cal .wd{font-size:11px}}
+.crumbs{margin-top:10px;font-size:14px}
+.crumbs button{min-height:32px;font-weight:500}
+.wgrid{gap:8px;margin-top:4px}
+.wday{border-radius:14px;padding:10px;box-shadow:none;border:1px solid var(--line)}
+.wday.today{box-shadow:none;border-color:var(--navy)}
+.wh{border-radius:10px;padding:8px 10px}
+.wh span{font-size:12.5px;font-weight:500}
+.wh b{font-size:20px}
+ul.list.sm li{font-size:13.5px}
+.wday input[name=t]{min-height:36px;font-size:16px;border-radius:8px}
+textarea{min-height:110px;font-size:15px;border-radius:10px}
+.donut{grid-template-columns:150px minmax(0,1fr);gap:22px}
+.leg{gap:8px;font-size:14px}
+.dlg{padding:22px;gap:10px;border-radius:18px}
+.dlg h3{font-size:22px}
+.cv h1{font-size:clamp(40px,7vw,84px)}
+.cv nav a{min-height:46px;min-width:130px;font-size:16px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -180,7 +244,7 @@ const HC={};
 function hol(k){const y=+k.slice(0,4);if(!HC[y]){const H={};[['01-01','Confraternização'],['04-21','Tiradentes'],['05-01','Dia do Trabalho'],['09-07','Independência'],['10-12','N. Sra. Aparecida'],['11-02','Finados'],['11-15','Proclamação da República'],['11-20','Consciência Negra'],['12-25','Natal']].forEach(([d,n])=>H[`${y}-${d}`]=n);const e=easter(y);[[-48,'Carnaval'],[-47,'Carnaval'],[-2,'Sexta-feira Santa'],[60,'Corpus Christi']].forEach(([n,t])=>H[key(addDays(e,n))]=t);HC[y]=H}return HC[y][k]}
 
 /* estado e salvamento */
-let docs={},db=null,base='',mode='wait',route='capa',lastS='wait',deferred=false;
+let docs={},db=null,base='',mode='wait',route='planner',lastS='wait',deferred=false;
 const T=today();
 const st={m:mk(T),fm:mk(T),y:T.getFullYear(),sel:{t:'month'}};
 const get=(id,def)=>docs[id]?structuredClone(docs[id]):def;
@@ -237,19 +301,10 @@ ${goals.length?`<ul class="list">${goals.map(g=>`<li class="${g.done?'done':''}"
 const navBtns=(p,label)=>`<div class="nav3"><button class="nb" data-act="${p}prev" aria-label="${label} anterior">‹</button><button class="nb" data-act="${p}now">Hoje</button><button class="nb" data-act="${p}next" aria-label="Próximo ${label.toLowerCase()}">›</button></div>`;
 
 /* páginas */
-function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="true"></canvas><div class="cv"><p class="date">${dlabel(key(T))}</p><h1>Kézia's <i>Planner</i></h1><nav aria-label="Seções"><a href="#anual">Anual</a><a href="#tarefas">Tarefas</a><a href="#financeiro">Financeiro</a></nav></div></section>`}
+function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="true"></canvas><div class="cv"><p class="date">${dlabel(key(T))}</p><h1>Kézia's <i>Planner</i></h1><nav aria-label="Seções"><a href="#planner">Planner</a><a href="#financeiro">Financeiro</a></nav></div></section>`}
 
 function shell(body,action){return `<div class="app"><div class="top"><div><button class="logo" data-go="capa"><span aria-hidden="true">✳</span> Kézia's Planner</button><div class="save" id="save" data-s="${lastS}"><i></i><span></span></div></div>${action}</div>
-<nav class="tabs" aria-label="Páginas">${[['capa','Capa'],['anual','Anual'],['tarefas','Tarefas'],['financeiro','Financeiro']].map(([k,l])=>`<a href="#${k}" ${route===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>${body}<p class="stars" aria-hidden="true">✦ ✧ ✦ ✧ ✦</p></div>`}
-
-function anualView(){
-  const y=st.y,ms=[...Array(12)].map((_,i)=>`${y}-${pad(i+1)}`);
-  const per=ms.map(m=>{const t=tdoc(m).tasks||[];return[t.filter(x=>x.done).length,t.length]});
-  const done=per.reduce((s,x)=>s+x[0],0),tot=per.reduce((s,x)=>s+x[1],0);
-  return shell(`<div class="ph"><div><h2>Meu ano</h2><p>${y}</p></div>${navBtns('y','Ano')}</div>
-${progress('Progresso anual',done,tot)}${goalsCard('Metas do ano','y-'+y,docs['y-'+y]?.goals||[])}
-<div class="months">${ms.map((m,i)=>`<button class="mo${m===mk(T)?' now':''}" data-act="openmonth" data-m="${m}">${cap(MES[i])} <span aria-hidden="true">↗</span><div class="bar"><i style="width:${per[i][1]?per[i][0]/per[i][1]*100:0}%"></i></div><small>${per[i][0]} de ${per[i][1]} concluídas</small></button>`).join('')}</div>`,
-  `<button class="btn" data-act="newtask">+ Nova tarefa</button>`)}
+<nav class="tabs" aria-label="Páginas">${[['planner','Planner'],['financeiro','Financeiro']].map(([k,l])=>`<a href="#${k}" ${route===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>${body}<p class="stars" aria-hidden="true">✦ ✧ ✦ ✧ ✦</p></div>`}
 
 function taskLi(t){return `<li class="${t.done?'done':''}"><input type="checkbox" data-chg="task" data-d="${esc(t.date)}" data-id="${esc(t.id)}" ${t.done?'checked':''} aria-label="Concluída">${t.time?`<span class="tag">${esc(t.time)}</span>`:''}<span class="t">${esc(t.title)}</span><button class="x" data-act="taskdel" data-d="${esc(t.date)}" data-id="${esc(t.id)}" aria-label="Remover">×</button></li>`}
 const monday=k=>{const d=pk(k);return key(addDays(d,-((d.getDay()+6)%7)))};
@@ -260,29 +315,26 @@ function tarefasView(){
     const s=pk(sel.d),e=addDays(s,6),m=key(addDays(s,3)).slice(0,7);
     const title=`${s.getDate()}${s.getMonth()!==e.getMonth()?' de '+MES[s.getMonth()]:''} a ${e.getDate()} de ${MES[e.getMonth()]}`;
     const days=[...Array(7)].map((_,i)=>key(addDays(s,i))),all=days.flatMap(tasksOn),done=all.filter(x=>x.done).length;
-    return shell(`${crumbs([[mlabel(m),'tomonth'],['Semana']])}<div class="ph"><div><h2>Minha semana</h2><p>${title}</p></div>${navBtns('w','Semana')}</div>
-${progress('Progresso da semana',done,all.length)}
+    return shell(`${crumbs([[mlabel(m),'tomonth'],['Semana']])}<div class="ph"><div><h2>${cap(title)}</h2><p>${done} de ${all.length} tarefas concluídas</p></div>${navBtns('w','Semana')}</div>
 <div class="wgrid">${days.map(k=>{const d=pk(k),ts=tasksOn(k),h=hol(k);return `<div class="wday${k===tk?' today':''}"><button class="wh" data-act="day" data-d="${k}" aria-label="Abrir ${dlabel(k)}"><span>${WD[(d.getDay()+6)%7]}</span><b>${d.getDate()}</b>${h?`<small>${h}</small>`:''}</button>
 ${ts.length?`<ul class="list sm">${ts.map(x=>`<li class="${x.done?'done':''}"><input type="checkbox" data-chg="task" data-d="${k}" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="Concluída"><span class="t">${x.time?`<em>${esc(x.time)}</em> `:''}${esc(x.title)}</span></li>`).join('')}</ul>`:'<p class="muted free">Livre</p>'}
 <form data-form="task" data-d="${k}"><input name="t" id="q-${k}" placeholder="+ Adicionar" aria-label="Nova tarefa em ${dlabel(k)}" required></form></div>`}).join('')}</div>`,add)}
   if(sel.t==='day'){
     const k=sel.d,ts=tasksOn(k),h=hol(k),note=tdoc(k.slice(0,7)).notes?.[k]||'';
-    return shell(`${crumbs([[mlabel(k.slice(0,7)),'tomonth'],['Semana','week',monday(k)],['Dia']])}<div class="ph"><div><h2>${dlabel(k)}</h2><p>${h?'Feriado: '+h:pk(k).getFullYear()}</p></div>${navBtns('d','Dia')}</div>
-${progress('Progresso do dia',ts.filter(x=>x.done).length,ts.length)}
+    return shell(`${crumbs([[mlabel(k.slice(0,7)),'tomonth'],['Semana','week',monday(k)],['Dia']])}<div class="ph"><div><h2>${dlabel(k)}</h2><p>${h?'Feriado: '+h+' · ':''}${ts.filter(x=>x.done).length} de ${ts.length} concluídas</p></div>${navBtns('d','Dia')}</div>
 <div class="card"><div class="ch"><h3>Tarefas do dia</h3></div>${ts.length?`<ul class="list">${ts.map(taskLi).join('')}</ul>`:'<p class="muted" style="margin:0 0 12px">Nenhuma tarefa neste dia.</p>'}
 <form class="addrow" data-form="task" data-d="${k}"><input name="t" id="task-in" placeholder="Nova tarefa" aria-label="Nova tarefa" required><input name="time" id="task-time" type="time" aria-label="Horário" style="flex:0 0 130px"><button class="btn soft">Adicionar</button></form></div>
 <div class="card"><div class="ch"><h3>Anotações</h3></div><textarea id="daynote" data-chg="note" data-d="${k}" placeholder="Lembretes, ideias, como foi o dia…" aria-label="Anotações do dia">${esc(note)}</textarea></div>`,add)}
   const m=st.m,d0=pk(m),t=tdoc(m),all=t.tasks||[],done=all.filter(x=>x.done).length;
   const off=(d0.getDay()+6)%7,dim=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate(),rows=Math.ceil((off+dim)/7);
-  let cal='<div class="wd">Sem.</div>'+WD.map(w=>`<div class="wd">${w}</div>`).join('');
+  let cal='<div class="wd"></div>'+WD.map(w=>`<div class="wd">${w}</div>`).join('');
   for(let r=0;r<rows;r++){
-    cal+=`<button class="wk" data-act="week" data-d="${key(addDays(d0,r*7-off))}" aria-label="Abrir semana ${r+1}">${r+1} ›</button>`;
-    for(let i=0;i<7;i++){const n=r*7+i-off+1;if(n<1||n>dim){cal+='<div></div>';continue}
+    cal+=`<button class="wk" data-act="week" data-d="${key(addDays(d0,r*7-off))}" aria-label="Abrir semana ${r+1}">S${r+1}</button>`;
+    for(let i=0;i<7;i++){const n=r*7+i-off+1;if(n<1||n>dim){cal+='<div class="day out"></div>';continue}
       const k=`${m}-${pad(n)}`,ts=tasksOn(k),h=hol(k);
       cal+=`<div class="day${k===tk?' today':''}" aria-label="${n} de ${MES[d0.getMonth()]}${h?', '+h:''}${ts.length?', '+ts.length+' tarefas':''}"><span class="d">${n}</span>${h?`<span class="hol">${h}</span>`:''}${ts.slice(0,2).map(x=>`<span class="chip${x.done?' ok':''}">${esc(x.title)}</span>`).join('')}${ts.length>2?`<span class="chip">+${ts.length-2}</span>`:''}<span class="dots">${ts.slice(0,3).map(()=>'<i></i>').join('')}</span></div>`}}
-  return shell(`<div class="ph"><div><h2>Meu mês</h2><p>${mlabel(m)}</p></div>${navBtns('m','Mês')}</div>
-${progress('Progresso mensal',done,all.length)}${goalsCard('Metas do mês','t-'+m,t.goals||[])}
-<div class="cal">${cal}</div><p class="muted" style="margin:14px 0 0">Clique no número da semana para abrir a semana. Na semana, clique no dia para abrir o dia.</p>`,add)}
+  return shell(`<div class="ph"><div><h2>${mlabel(m).replace(' de ',' ')}</h2></div>${navBtns('m','Mês')}</div>
+<div class="cal">${cal}</div><p class="hint">Toque na semana para abrir a semana; na semana, toque no dia.</p>${goalsCard('Metas do mês','t-'+m,t.goals||[])}`,add)}
 
 function finView(){
   const m=st.fm,f=fdoc(m),tx=f.tx||[],c=cfg(),paid=f.paid||{};
@@ -321,9 +373,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&onSave)closeModal()});
 /* render */
 const hot=window.claude?.hot;
 function render(){
-  route=location.hash.slice(1)||'capa';if(!['capa','anual','tarefas','financeiro'].includes(route))route='capa';
+  route=location.hash.slice(1)||'planner';if(route==='tarefas'||route==='anual')route='planner';if(!['capa','planner','financeiro'].includes(route))route='planner';
   skyRO.disconnect();
-  $('#main').innerHTML={capa:capaView,anual:anualView,tarefas:tarefasView,financeiro:finView}[route]();
+  $('#main').innerHTML={capa:capaView,planner:tarefasView,financeiro:finView}[route]();
   if(route==='capa')skyRO.observe($('#sky'));
   status(lastS);hot?.snapshot?.(()=>({st}));
 }
@@ -341,7 +393,6 @@ document.addEventListener('click',e=>{
   case 'close':return closeModal();
   case 'undo':if(undo){save(undo.id,undo.prev||{});undo=null}$('#toastbox').innerHTML='';return;
   case 'yprev':return set(()=>st.y--);case 'ynext':return set(()=>st.y++);case 'ynow':return set(()=>st.y=T.getFullYear());
-  case 'openmonth':st.m=ds.m;st.sel={t:'month'};location.hash='tarefas';return;
   case 'mprev':case 'mnext':return set(()=>st.m=shiftM(st.m,a==='mprev'?-1:1));
   case 'mnow':return set(()=>st.m=mk(T));
   case 'tomonth':return set(()=>st.sel={t:'month'});
@@ -352,7 +403,7 @@ document.addEventListener('click',e=>{
   case 'dprev':case 'dnext':return set(()=>{const k=key(addDays(pk(st.sel.d),a==='dprev'?-1:1));st.sel={t:'day',d:k};st.m=k.slice(0,7)});
   case 'dnow':return set(()=>{st.sel={t:'day',d:key(T)};st.m=mk(T)});
   case 'fprev':return set(()=>st.fm=shiftM(st.fm,-1));case 'fnext':return set(()=>st.fm=shiftM(st.fm,1));case 'fnow':return set(()=>st.fm=mk(T));
-  case 'newtask':{const d=route==='tarefas'&&st.sel.t==='day'?st.sel.d:key(T);return modal('Nova tarefa',[{n:'title',l:'Tarefa',req:1,ph:'Ex.: Entregar trabalho'},{n:'date',l:'Data',type:'date',req:1,val:d},{n:'time',l:'Horário (opcional)',type:'time'}],v=>{addTask(v.date,v.title,v.time);if(route==='tarefas'&&st.sel.t==='month'){st.m=v.date.slice(0,7);render()}})}
+  case 'newtask':{const d=route==='planner'&&st.sel.t==='day'?st.sel.d:key(T);return modal('Nova tarefa',[{n:'title',l:'Tarefa',req:1,ph:'Ex.: Entregar trabalho'},{n:'date',l:'Data',type:'date',req:1,val:d},{n:'time',l:'Horário (opcional)',type:'time'}],v=>{addTask(v.date,v.title,v.time);if(route==='planner'&&st.sel.t==='month'){st.m=v.date.slice(0,7);render()}})}
   case 'newfixed':return modal('Novo gasto fixo',[{n:'desc',l:'Conta',req:1,ph:'Ex.: Aluguel, internet'},{n:'v',l:'Valor',req:1,im:'decimal',ph:'R$ 0,00'},{n:'day',l:'Dia do vencimento',type:'number',min:1,max:31},{n:'cat',l:'Categoria',opts:CATS.map(c=>[c,c]),val:'Moradia'}],v=>{const n=money(v.v);if(!(n>0))return toast('Digite um valor, ex.: 120,00');upd('cfg',{fixed:[],cards:[]},c=>(c.fixed=c.fixed||[]).push({id:uid(),desc:v.desc.trim(),v:n,day:v.day||'',cat:v.cat}))});
   case 'newcard':return modal('Novo cartão',[{n:'name',l:'Nome do cartão',req:1,ph:'Ex.: Nubank'},{n:'due',l:'Dia do vencimento',type:'number',min:1,max:31}],v=>upd('cfg',{fixed:[],cards:[]},c=>(c.cards=c.cards||[]).push({id:uid(),name:v.name.trim(),due:v.due||''})));
   case 'newtx':{const c=cfg();return modal('Novo lançamento',[{n:'type',l:'Tipo',opts:Object.entries(TYPES),val:'gasto'},{n:'desc',l:'Descrição',req:1,ph:'Ex.: Mercado, salário'},{n:'v',l:'Valor',req:1,im:'decimal',ph:'R$ 0,00'},{n:'date',l:'Data',type:'date',req:1,val:firstDay(st.fm)},{n:'cat',l:'Categoria (para gastos)',opts:CATS.map(x=>[x,x]),val:'Mercado'},{n:'card',l:'Cartão (para gastos)',opts:[['','Nenhum'],...c.cards.map(k=>[k.id,k.name])],val:''}],v=>{const n=money(v.v);if(!(n>0))return toast('Digite um valor, ex.: 1.250,00');const m=v.date.slice(0,7);if(m!==st.fm)st.fm=m;upd('f-'+m,{tx:[],paid:{}},f=>(f.tx=f.tx||[]).push({id:uid(),type:v.type,desc:v.desc.trim(),v:n,date:v.date,...(v.type==='gasto'?{cat:v.cat,card:v.card}:{})}))})}
