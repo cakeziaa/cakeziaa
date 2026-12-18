@@ -163,6 +163,8 @@ body{background:var(--night)}
 .day{background:var(--paper)}.day:hover{background:#fff}
 .day.out{background:#e3e8f2}
 .chips span{background:var(--sky2);color:var(--blue2)}
+.wh{flex-wrap:wrap;row-gap:4px}
+.wh .hn{flex-basis:100%;color:var(--red);font-size:12px;line-height:1.25;overflow-wrap:anywhere}
 .wcard.today{outline:2px solid var(--yellow)}
 .year{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .mcard{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:180px;border:2px solid transparent}
@@ -289,7 +291,7 @@ function plannerView(){
     const days=[...Array(7)].map((_,i)=>key(addDays(s,i))),sk=key(s),wd=docs['w-'+sk]||{},pw=docs['w-'+key(addDays(s,-7))]?.weight;
     const dv=(wd.weight!==''&&wd.weight!=null&&pw!==''&&pw!=null)?Math.round((wd.weight-pw)*10)/10:null;
     const diff=dv===null?'<p class="s">Anote o peso para acompanhar.</p>':`<p class="s">${dv===0?'Igual à':(dv>0?'+':'−')+Math.abs(dv).toLocaleString('pt-BR')+' kg desde a'} semana passada</p>`;
-    return shell(title,seg()+arrows('w','Hoje'),`<div class="week">${days.map(k=>{const d=pk(k),ts=tasksOn(k),h=hol(k);return `<div class="wcard${k===tk?' today':''}"><button class="wh" data-act="day" data-d="${k}" aria-label="Abrir ${dlabel(k)}"><span class="n">${d.getDate()}</span><span class="lab">${WD[d.getDay()]}${h?`<small>${h}</small>`:''}</span></button>
+    return shell(title,seg()+arrows('w','Hoje'),`<div class="week">${days.map(k=>{const d=pk(k),ts=tasksOn(k),h=hol(k);return `<div class="wcard${k===tk?' today':''}"><button class="wh" data-act="day" data-d="${k}" aria-label="Abrir ${dlabel(k)}"><span class="n">${d.getDate()}</span><span class="lab">${WD[d.getDay()]}</span>${h?`<small class="hn">${h}</small>`:''}</button>
 ${ts.length?`<ul class="list">${ts.map(x=>`<li class="${x.done?'done':''}"><input type="checkbox" data-chg="task" data-d="${k}" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="Concluída"><span class="t">${x.time?`<span class="time">${esc(x.time)}</span><br>`:''}${esc(x.title)}</span></li>`).join('')}</ul>`:'<p class="free">Livre</p>'}
 <form data-form="task" data-d="${k}"><input name="t" id="q-${k}" placeholder="+ Tarefa" aria-label="Nova tarefa em ${dlabel(k)}" required></form></div>`}).join('')}</div>
 <p class="hint">Toque no dia para abrir o dia.<span class="mob"> Deslize para os lados para ver a semana toda.</span></p>
