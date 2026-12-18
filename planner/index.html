@@ -67,15 +67,16 @@ input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--line)
 input::placeholder,textarea::placeholder{color:#93a2bd}
 textarea{min-height:110px;resize:vertical}
 input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--blue);flex:none;margin:0}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.row>*{flex:1 1 96px}
-.row .grow{flex:3 1 140px}
+.row{display:flex;gap:8px;margin-top:8px;align-items:flex-start}
+.row .f{flex:1;display:flex;flex-wrap:wrap;gap:8px}
+.row .f>*{flex:1 1 96px}
+.row .grow{flex:3 1 150px}
 .row .v{text-align:right}
 .add{flex:0 0 46px!important;height:44px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:24px;line-height:1}
 .add:hover{background:var(--blue2)}
 ul.list{list-style:none;margin:0;padding:0}
 ul.list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--sky2)}
-ul.list li .t{flex:1}
+ul.list li .t{flex:1;overflow-wrap:anywhere}
 ul.list li.done .t{text-decoration:line-through;color:var(--muted)}
 .amt{font-weight:600;white-space:nowrap}
 .x{background:none;border:0;color:#93a2bd;width:32px;height:32px;border-radius:50%;font-size:19px;flex:none}
@@ -85,7 +86,7 @@ ul.list li.done .t{text-decoration:line-through;color:var(--muted)}
 .pos{color:var(--green)}
 
 /* calendário */
-.cal{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));background:var(--line);gap:1.5px;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.cal{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .cal .wd{background:var(--sky2);text-align:center;font-size:13px;letter-spacing:.08em;color:var(--muted);padding:12px 0;font-weight:500;text-transform:uppercase}
 .wk{border:0;background:var(--sky2);font-weight:700;font-size:17px;color:var(--ink)}
 .wk:hover,.wk[aria-pressed=true]{background:#c9dcf5}
@@ -102,9 +103,9 @@ ul.list li.done .t{text-decoration:line-through;color:var(--muted)}
 @media(max-width:600px){.cal{grid-template-columns:44px repeat(7,minmax(0,1fr))}.day{min-height:70px}.day .n{font-size:16px;min-width:30px;height:30px;line-height:30px}.wk{font-size:15px}.cal .wd{font-size:12px;letter-spacing:.04em}}
 
 /* semana */
-.week{display:grid;gap:10px;grid-template-columns:repeat(7,minmax(0,1fr))}
-@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}}
-.wcard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.week{display:grid;gap:10px}
+.wcard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,230px);gap:8px 16px;align-items:start}
+@media(max-width:700px){.wcard{grid-template-columns:minmax(0,1fr)}}
 .wh{border:0;background:none;padding:2px;text-align:left;display:flex;align-items:center;gap:10px;border-radius:10px}
 .wh:hover .n{background:var(--sky2)}
 .wh .lab{font-size:12px}
@@ -114,7 +115,7 @@ ul.list li.done .t{text-decoration:line-through;color:var(--muted)}
 .wcard ul.list li{padding:6px 0;font-size:14.5px;gap:8px}
 .wcard ul.list input{width:18px;height:18px}
 .wcard input[name=t]{min-height:38px;font-size:16px;border-radius:10px}
-.free{color:#93a2bd;font-size:14px;margin:0}
+.free{color:#93a2bd;font-size:14px;margin:0;padding-top:8px}
 
 /* finanças */
 .stats{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -178,7 +179,7 @@ const setS=s=>{lastS=s;status(s)};
 const pend={},busy={};
 function save(id,data){docs[id]=data;render();persist(id)}
 function persist(id){
-  if(mode==='local'){try{localStorage.setItem('kp2-docs',JSON.stringify(docs))}catch(e){}setS('local');return}
+  if(mode==='local'){dirty[id]=1;try{localStorage.setItem('kp2-docs',JSON.stringify(docs))}catch(e){}setS('local');return}
   if(mode!=='db')return;pend[id]=true;setS('saving');flush(id)}
 async function flush(id){if(busy[id])return;busy[id]=true;let ok=true;
   while(pend[id]){pend[id]=false;try{await db.doc(base+'/'+id).set(docs[id])}catch(e){ok=false}}
@@ -223,7 +224,7 @@ function shell(title,ctl,body){return `<header class="hd"><div class="wrap"><div
 <section class="band"><div class="wrap">${body}</div></section>`}
 const arrows=(p,today)=>`<div class="grp"><button class="nb ic" data-act="${p}prev" aria-label="Anterior">‹</button><button class="nb" data-act="${p}now">${today}</button><button class="nb ic" data-act="${p}next" aria-label="Próximo">›</button></div>`;
 const seg=()=>`<div class="seg" role="group" aria-label="Visão">${[['mes','Mês'],['semana','Semana'],['dia','Dia']].map(([v,l])=>`<button data-act="view" data-v="${v}" aria-pressed="${st.view===v}">${l}</button>`).join('')}</div>`;
-const addRow=(form,attrs,ph,extra='')=>`<form class="row" data-form="${form}" ${attrs}><input class="grow" name="t" id="${form}-${attrs.replace(/\W/g,'')}" placeholder="${ph}" aria-label="${ph}" required>${extra}<button class="add" aria-label="Adicionar">+</button></form>`;
+const addRow=(form,attrs,ph,extra='')=>`<form class="row" data-form="${form}" ${attrs}><div class="f"><input class="grow" name="t" id="${form}-${attrs.replace(/\W/g,'')}" placeholder="${ph}" aria-label="${ph}" required>${extra}</div><button class="add" aria-label="Adicionar">+</button></form>`;
 
 /* planner */
 function taskLi(t){return `<li class="${t.done?'done':''}"><input type="checkbox" data-chg="task" data-d="${esc(t.date)}" data-id="${esc(t.id)}" ${t.done?'checked':''} aria-label="Concluída">${t.time?`<span class="time">${esc(t.time)}</span>`:''}<span class="t">${esc(t.title)}</span><button class="x" data-act="taskdel" data-d="${esc(t.date)}" data-id="${esc(t.id)}" aria-label="Remover">×</button></li>`}
@@ -235,13 +236,13 @@ function plannerView(){
     const days=[...Array(7)].map((_,i)=>key(addDays(s,i)));
     return shell(title,seg()+arrows('w','Hoje'),`<div class="week">${days.map(k=>{const d=pk(k),ts=tasksOn(k),h=hol(k);return `<div class="wcard${k===tk?' today':''}"><button class="wh" data-act="day" data-d="${k}" aria-label="Abrir ${dlabel(k)}"><span class="n">${d.getDate()}</span><span class="lab">${WD[d.getDay()]}${h?`<small>${h}</small>`:''}</span></button>
 ${ts.length?`<ul class="list">${ts.map(x=>`<li class="${x.done?'done':''}"><input type="checkbox" data-chg="task" data-d="${k}" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="Concluída"><span class="t">${x.time?`<span class="time">${esc(x.time)}</span> `:''}${esc(x.title)}</span></li>`).join('')}</ul>`:'<p class="free">Livre</p>'}
-<form data-form="task" data-d="${k}"><input name="t" id="q-${k}" placeholder="+ Tarefa" aria-label="Nova tarefa em ${dlabel(k)}" required></form></div>`}).join('')}</div>
+<form data-form="task" data-d="${k}"><input name="t" id="q-${k}" placeholder="+ Adicionar tarefa" aria-label="Nova tarefa em ${dlabel(k)}" required></form></div>`}).join('')}</div>
 <p class="hint">Toque no dia para abrir o dia.</p>`)}
   if(st.view==='dia'){
     const k=st.cur,ts=tasksOn(k),h=hol(k),note=tdoc(k.slice(0,7)).notes?.[k]||'';
     return shell(dlabel(k),seg()+arrows('d','Hoje'),`<div class="g2"><div class="card"><div class="ch"><p class="lab">Tarefas</p><span class="cnt">${ts.filter(x=>x.done).length} de ${ts.length}</span></div>${h?`<p class="empty" style="color:var(--red)">Feriado: ${h}</p>`:''}
 ${ts.length?`<ul class="list">${ts.map(taskLi).join('')}</ul>`:'<p class="empty">Nada marcado para este dia.</p>'}
-<form class="row" data-form="task" data-d="${k}"><input class="grow" name="t" id="task-in" placeholder="Ex.: Reunião, aula, dentista" aria-label="Nova tarefa" required><input name="time" id="task-time" type="time" aria-label="Horário" style="flex:0 1 120px"><button class="add" aria-label="Adicionar">+</button></form></div>
+<form class="row" data-form="task" data-d="${k}"><div class="f"><input class="grow" name="t" id="task-in" placeholder="Ex.: Reunião, aula, dentista" aria-label="Nova tarefa" required><input name="time" id="task-time" type="time" aria-label="Horário" style="flex:0 1 120px"></div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Anotações</p></div><textarea id="daynote" data-chg="note" data-d="${k}" placeholder="Lembretes, ideias, como foi o dia…" aria-label="Anotações do dia">${esc(note)}</textarea></div></div>`)}
   const m=st.m,d0=pk(m),dim=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate(),off=d0.getDay(),rows=Math.ceil((off+dim)/7),goals=tdoc(m).goals||[];
   let cal='<div class="wd"></div>'+WD.map(w=>`<div class="wd">${w}</div>`).join('');
@@ -253,7 +254,7 @@ ${ts.length?`<ul class="list">${ts.map(taskLi).join('')}</ul>`:'<p class="empty"
 <p class="hint">Clique em <b>S1, S2…</b> para abrir a semana, ou em um dia para abrir o dia.</p>
 <div class="card"><div class="ch"><p class="lab">Metas do mês</p><span class="cnt">${goals.filter(g=>g.done).length} de ${goals.length}</span></div>
 ${goals.length?`<ul class="list">${goals.map(g=>`<li class="${g.done?'done':''}"><input type="checkbox" data-chg="goal" data-id="${esc(g.id)}" ${g.done?'checked':''} aria-label="Concluída"><span class="t">${esc(g.t)}</span><button class="x" data-act="goaldel" data-id="${esc(g.id)}" aria-label="Remover">×</button></li>`).join('')}</ul>`:'<p class="empty">Nenhuma meta ainda.</p>'}
-<form class="row" data-form="goal"><input class="grow" name="t" id="goal-in" placeholder="Ex.: Ler 2 livros" aria-label="Nova meta" required><button class="add" aria-label="Adicionar">+</button></form></div>`)}
+<form class="row" data-form="goal"><div class="f"><input class="grow" name="t" id="goal-in" placeholder="Ex.: Ler 2 livros" aria-label="Nova meta" required></div><button class="add" aria-label="Adicionar">+</button></form></div>`)}
 
 /* finanças */
 function finView(){
@@ -275,19 +276,19 @@ function finView(){
 <div class="stat hl"><p class="lab">Saldo do mês</p><p class="big ${bal<0?'':'pos'}" style="${bal<0?'color:var(--red)':''}">${brl(bal)}</p><div class="bar"><i style="width:${used}%"></i></div><p class="s">${ent?`${Math.round(used)}% das entradas já tem destino`:'Adicione suas entradas para acompanhar'}</p></div></div>
 <div class="g2">
 <div class="card"><div class="ch"><p class="lab">Entradas do mês</p><span class="tot">${brl(ent)}</span></div>${list(by('entrada'),'Nada lançado ainda.')}
-<form class="row" data-form="tx" data-type="entrada"><input class="grow" name="desc" id="in-desc" placeholder="Ex.: Salário" aria-label="Descrição" required>${val.replace('name="v"','name="v" id="in-v"')}<button class="add" aria-label="Adicionar">+</button></form></div>
+<form class="row" data-form="tx" data-type="entrada"><div class="f"><input class="grow" name="desc" id="in-desc" placeholder="Ex.: Salário" aria-label="Descrição" required>${val.replace('name="v"','name="v" id="in-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Contas fixas</p><span class="tot">${brl(fix)}</span></div>
 ${c.fixed.length?`<ul class="list">${c.fixed.map(x=>`<li class="${paid[x.id]?'done':''}"><input type="checkbox" data-chg="paid" data-id="${esc(x.id)}" ${paid[x.id]?'checked':''} aria-label="Paga"><span class="t">${esc(x.desc)}${x.day?` <span class="tag">dia ${esc(x.day)}</span>`:''}</span><span class="amt">${brl(x.v)}</span><button class="x" data-act="fixdel" data-id="${esc(x.id)}" aria-label="Remover">×</button></li>`).join('')}</ul>`:'<p class="empty">Repetem todo mês: aluguel, internet, academia…</p>'}
-<form class="row" data-form="fixed"><input class="grow" name="desc" id="fx-desc" placeholder="Ex.: Aluguel" aria-label="Conta" required><input name="day" id="fx-day" type="number" min="1" max="31" placeholder="Dia" aria-label="Dia do vencimento" style="flex:0 1 80px"><select name="cat" id="fx-cat" aria-label="Categoria">${opts(CATS.map(x=>[x,x]))}</select>${val.replace('name="v"','name="v" id="fx-v"')}<button class="add" aria-label="Adicionar">+</button></form></div>
+<form class="row" data-form="fixed"><div class="f"><input class="grow" name="desc" id="fx-desc" placeholder="Ex.: Aluguel" aria-label="Conta" required><input name="day" id="fx-day" type="number" min="1" max="31" placeholder="Dia" aria-label="Dia do vencimento" style="flex:0 1 80px"><select name="cat" id="fx-cat" aria-label="Categoria">${opts(CATS.map(x=>[x,x]))}</select>${val.replace('name="v"','name="v" id="fx-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Gastos do mês</p><span class="tot">${brl(gas)}</span></div>
 ${cats.length?cats.map(([n,v])=>`<div class="catrow"><span>${n}</span><div class="bar"><i style="width:${v/gas*100}%"></i></div><span class="amt">${brl(v)}</span></div>`).join('')+'<div style="height:6px"></div>':''}
 ${list(by('gasto'),'Nada lançado ainda.')}
-<form class="row" data-form="tx" data-type="gasto"><input class="grow" name="desc" id="g-desc" placeholder="Ex.: Mercado" aria-label="Descrição" required><select name="cat" id="g-cat" aria-label="Categoria">${opts(CATS.map(x=>[x,x]))}</select>${c.cards.length?`<select name="card" id="g-card" aria-label="Cartão">${opts([['','Sem cartão'],...c.cards.map(k=>[k.id,k.name])])}</select>`:''}${val.replace('name="v"','name="v" id="g-v"')}<button class="add" aria-label="Adicionar">+</button></form></div>
+<form class="row" data-form="tx" data-type="gasto"><div class="f"><input class="grow" name="desc" id="g-desc" placeholder="Ex.: Mercado" aria-label="Descrição" required><select name="cat" id="g-cat" aria-label="Categoria">${opts(CATS.map(x=>[x,x]))}</select>${c.cards.length?`<select name="card" id="g-card" aria-label="Cartão">${opts([['','Sem cartão'],...c.cards.map(k=>[k.id,k.name])])}</select>`:''}${val.replace('name="v"','name="v" id="g-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Reserva</p><span class="tot">${brl(guard)}</span></div>${list([...by('aporte'),...by('resgate')],'Nada guardado ainda.')}
-<form class="row" data-form="tx" data-type="res"><input class="grow" name="desc" id="r-desc" placeholder="Ex.: Poupança" aria-label="Descrição" required><select name="kind" id="r-kind" aria-label="Tipo">${opts([['aporte','Guardar'],['resgate','Resgatar']])}</select>${val.replace('name="v"','name="v" id="r-v"')}<button class="add" aria-label="Adicionar">+</button></form></div>
+<form class="row" data-form="tx" data-type="res"><div class="f"><input class="grow" name="desc" id="r-desc" placeholder="Ex.: Poupança" aria-label="Descrição" required><select name="kind" id="r-kind" aria-label="Tipo">${opts([['aporte','Guardar'],['resgate','Resgatar']])}</select>${val.replace('name="v"','name="v" id="r-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Faturas por cartão</p></div>
 ${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k.name)}${k.due?` <span class="tag">vence dia ${esc(k.due)}</span>`:''}</span><span class="amt">${brl(sum(by('gasto').filter(x=>x.card===k.id)))}</span><button class="x" data-act="carddel" data-id="${esc(k.id)}" aria-label="Remover cartão">×</button></li>`).join('')}</ul>`:'<p class="empty">Cadastre um cartão para ver a fatura do mês.</p>'}
-<form class="row" data-form="card"><input class="grow" name="name" id="cd-name" placeholder="Ex.: Nubank" aria-label="Nome do cartão" required><input name="due" id="cd-due" type="number" min="1" max="31" placeholder="Vencimento" aria-label="Dia do vencimento"><button class="add" aria-label="Adicionar">+</button></form></div>
+<form class="row" data-form="card"><div class="f"><input class="grow" name="name" id="cd-name" placeholder="Ex.: Nubank" aria-label="Nome do cartão" required><input name="due" id="cd-due" type="number" min="1" max="31" placeholder="Vencimento" aria-label="Dia do vencimento"></div><button class="add" aria-label="Adicionar">+</button></form></div>
 </div>`)}
 
 /* render */
@@ -348,15 +349,18 @@ document.addEventListener('submit',e=>{
 });
 
 /* conexão */
+const dirty={};
 function useLocal(){if(mode!=='wait')return;mode='local';try{docs=JSON.parse(localStorage.getItem('kp2-docs')||'{}')||{}}catch(e){docs={}}setS('local');render()}
 async function boot(){
-  const t=setTimeout(useLocal,12000);
+  const t=setTimeout(useLocal,15000);
   try{
     if(!window.claude?.use)throw 0;
     const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)throw 0;
     const id=await u.id();if(!id)throw 0;base='data/users/'+id;
-    const col=d.collection(base),s=await col.get();if(mode!=='wait')return;
-    clearTimeout(t);db=d;mode='db';(s.docs||[]).forEach(x=>{docs[x.id??x.ref?.id]=x.data()});setS('ok');render();
+    const col=d.collection(base),s=await col.get();
+    clearTimeout(t);const wasLocal=mode==='local',localDocs=docs;db=d;mode='db';docs={};(s.docs||[]).forEach(x=>{docs[x.id??x.ref?.id]=x.data()});
+    if(wasLocal)Object.keys(dirty).forEach(k=>{if(localDocs[k]&&!docs[k]){docs[k]=localDocs[k];persist(k)}});
+    setS('ok');render();
     col.onSnapshot(s=>{if(s.metadata?.fromCache)return;let ch=false;(s.docs||[]).forEach(x=>{const k=x.id??x.ref?.id;if(busy[k]||pend[k])return;const v=x.data();if(JSON.stringify(v)!==JSON.stringify(docs[k])){docs[k]=v;ch=true}});if(ch)softRender()},()=>{});
   }catch(e){clearTimeout(t);useLocal()}
 }
