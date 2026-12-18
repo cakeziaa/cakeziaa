@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kézia's Planner</title>
-<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Parece uma agenda ou bullet journal digital.">
+<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,700;1,400&family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -183,6 +183,36 @@ body{background:var(--night)}
 .wt .wr{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600}
 .wt input{font-size:22px;font-weight:600;max-width:120px}
 .wt .s{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+/* brain dump */
+.sub{color:#b9c5e3;margin:0;font-size:15px}
+.cap{margin-top:0}
+.cap #dump-in{min-height:54px;font-size:18px}
+.cap .add{height:54px;flex-basis:54px!important}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags label{cursor:pointer}
+.tags input{position:absolute;opacity:0;width:1px;height:1px}
+.tags span{display:inline-block;padding:5px 12px;border-radius:999px;font-size:14px;border:1.5px solid var(--c);color:var(--ink)}
+.tags input:checked+span{background:var(--c)}
+.tags input:focus-visible+span{outline:3px solid #8db4ea}
+.filt{display:flex;gap:6px;overflow-x:auto;margin:16px 0 0;padding-bottom:4px;scrollbar-width:none}
+.filt button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#c3cde8;font-size:14px}
+.filt button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:600}
+.dg{align-items:start}
+.dl li.gh{border:0;padding:12px 0 2px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dl li.di{align-items:flex-start}
+.dl li.di>input{margin-top:3px}
+.dl .t{display:grid;gap:4px}
+.dl .dt{white-space:pre-wrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.tg{border:0;border-radius:999px;padding:1px 9px;font-size:12px;background:var(--c);color:var(--ink);cursor:pointer}
+.acts{display:flex;gap:2px;flex:none}
+.ib{background:none;border:0;width:32px;height:32px;border-radius:50%;color:#93a2bd;font-size:16px}
+.ib:hover{background:var(--sky2);color:var(--blue)}
+.ib.on{color:#d4a72c}
+.conv{margin-top:6px}
+.lk{background:none;border:0;color:var(--red);font-size:13.5px;text-decoration:underline;padding:4px}
+.tip{color:var(--muted);font-size:13px;margin:12px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -268,7 +298,7 @@ function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="tru
 
 /* moldura */
 function shell(title,ctl,body){return `<header class="hd"><div class="wrap"><div class="hrow"><button class="logo" data-go="capa" aria-label="Abrir a capa"><span class="sc">Kézia's</span> planner</button>
-<nav class="tabs" aria-label="Páginas">${[['planner','Planner','#dbe8f8','#9fbde6'],['financeiro','Finanças','#fbe7a6','#e9c95a']].map(([k,l,c,b])=>`<a href="#${k}" style="--c:${c};--b:${b}" ${route===k?'aria-current="page"':''}><i></i>${l}</a>`).join('')}</nav>
+<nav class="tabs" aria-label="Páginas">${[['planner','Planner','#dbe8f8','#9fbde6'],['financeiro','Finanças','#fbe7a6','#e9c95a'],['dump','Brain dump','#e3dcf7','#b9a7ea']].map(([k,l,c,b])=>`<a href="#${k}" style="--c:${c};--b:${b}" ${route===k?'aria-current="page"':''}><i></i>${l}</a>`).join('')}</nav>
 <span class="save" id="save" data-s="${lastS}"><i></i><span></span></span></div><h1 class="pt">${title}</h1><div class="ctl">${ctl}</div></div></header>
 <section class="band"><div class="wrap">${body}</div></section>`}
 const arrows=(p,today)=>`<div class="grp"><button class="nb ic" data-act="${p}prev" aria-label="Anterior">‹</button><button class="nb" data-act="${p}now">${today}</button><button class="nb ic" data-act="${p}next" aria-label="Próximo">›</button></div>`;
@@ -347,19 +377,44 @@ ${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k
 <form class="row" data-form="card"><div class="f"><input class="grow" name="name" id="cd-name" placeholder="Ex.: Nubank" aria-label="Nome do cartão" required><input name="due" id="cd-due" type="number" min="1" max="31" placeholder="Vencimento" aria-label="Dia do vencimento"></div><button class="add" aria-label="Adicionar">+</button></form></div>
 </div>`)}
 
+/* brain dump */
+const DTAGS=[['ideia','Ideia','#f3cf4a'],['fazer','Fazer','#8fb3ea'],['lembrar','Lembrar','#b9a7ea'],['preocupa','Preocupação','#eaa59c']];
+const tagOf=t=>DTAGS.find(x=>x[0]===t);
+function dumpView(){
+  const d=docs.dump||{},all=(d.items||[]).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);
+  const f=st.df||'tudo',open=all.filter(x=>!x.done),done=all.filter(x=>x.done);
+  const shown=f==='feitos'?done:f==='tudo'?open:open.filter(x=>x.tag===f);
+  const dayName=at=>{const k=key(new Date(at));return k===key(T)?'Hoje':k===key(addDays(T,-1))?'Ontem':`${pk(k).getDate()} de ${MES[pk(k).getMonth()]}`};
+  let last='',list='';
+  shown.forEach(x=>{const g=x.pin?'Fixados':dayName(x.at);if(g!==last){list+=`<li class="gh">${g}</li>`;last=g}
+    const tg=tagOf(x.tag),hm=new Date(x.at).toTimeString().slice(0,5);
+    list+=`<li class="di${x.done?' done':''}"><input type="checkbox" data-chg="dump" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="Resolvido">
+<div class="t"><span class="dt">${esc(x.t)}</span><span class="meta"><button class="tg" data-act="dtag" data-id="${esc(x.id)}" style="--c:${tg?tg[2]:'#d6deec'}" title="Mudar etiqueta">${tg?tg[1]:'+ etiqueta'}</button><span>${hm}</span>${x.moved?`<span>virou tarefa em ${+x.moved.slice(8)}/${x.moved.slice(5,7)}</span>`:''}</span>
+${st.conv===x.id?`<form class="row conv" data-form="dconv" data-id="${esc(x.id)}"><div class="f"><input type="date" name="d" id="conv-d" value="${key(T)}" aria-label="Dia da tarefa" required><input type="time" name="time" id="conv-t" aria-label="Horário (opcional)"></div><button class="add" aria-label="Criar tarefa">✓</button></form>`:''}</div>
+<span class="acts">${x.done?'':`<button class="ib" data-act="dconv" data-id="${esc(x.id)}" title="Virar tarefa" aria-label="Virar tarefa">→</button>`}<button class="ib${x.pin?' on':''}" data-act="dpin" data-id="${esc(x.id)}" title="Fixar no topo" aria-label="Fixar">★</button><button class="x" data-act="ddel" data-id="${esc(x.id)}" aria-label="Apagar">×</button></span></li>`});
+  const cnt=t=>open.filter(x=>x.tag===t).length;
+  return shell('Brain dump',`<p class="sub">Tire da cabeça e jogue aqui. Depois você organiza.</p>`,`
+<form class="card cap" data-form="dump"><div class="row" style="margin:0"><div class="f"><input name="t" id="dump-in" placeholder="O que está na sua cabeça?" aria-label="Novo pensamento" autocomplete="off" required></div><button class="add" aria-label="Guardar">+</button></div>
+<div class="tags" role="radiogroup" aria-label="Etiqueta (opcional)">${DTAGS.map(([k,l,c])=>`<label style="--c:${c}"><input type="radio" name="tag" value="${k}" id="tag-${k}"><span>${l}</span></label>`).join('')}</div></form>
+<div class="filt">${[['tudo',`Tudo · ${open.length}`],...DTAGS.map(([k,l])=>[k,`${l} · ${cnt(k)}`]),['feitos',`Resolvidos · ${done.length}`]].map(([k,l])=>`<button data-act="dfilt" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+<div class="g2 dg"><div class="card"><div class="ch"><p class="lab">${f==='feitos'?'Resolvidos':'Pensamentos'}</p>${f==='feitos'&&done.length?'<button class="lk" data-act="dclear">Apagar resolvidos</button>':''}</div>
+${shown.length?`<ul class="list dl">${list}</ul>`:`<p class="empty">${f==='feitos'?'Nada resolvido ainda.':'Cabeça vazia por aqui. Escreva o que vier, sem filtro.'}</p>`}
+<p class="tip">Marque quando resolver, use → para virar tarefa no planner e ★ para fixar no topo.</p></div>
+<div class="card"><div class="ch"><p class="lab">Escrita livre</p></div><textarea id="dump-text" data-chg="dumptext" placeholder="Escreva sem parar, do jeito que vier…" aria-label="Escrita livre" style="min-height:280px">${esc(d.text||'')}</textarea></div></div>`)}
+
 /* render */
 const hot=window.claude?.hot;
 function render(){
-  route=location.hash.slice(1)||'planner';if(!['capa','planner','financeiro'].includes(route))route=route==='tarefas'||route==='anual'?'planner':'planner';
+  route=location.hash.slice(1)||'planner';if(!['capa','planner','financeiro','dump'].includes(route))route=route==='tarefas'||route==='anual'?'planner':'planner';
   skyRO.disconnect();
-  $('#main').innerHTML={capa:capaView,planner:plannerView,financeiro:finView}[route]();
+  $('#main').innerHTML={capa:capaView,planner:plannerView,financeiro:finView,dump:dumpView}[route]();
   if(route==='capa')skyRO.observe($('#sky'));
   const tw=$('.week .today');if(tw&&tw.parentNode.scrollWidth>tw.parentNode.clientWidth)tw.parentNode.scrollLeft=tw.offsetLeft-tw.parentNode.offsetLeft;
   status(lastS);hot?.snapshot?.(()=>({st}));
 }
 function softRender(){const a=document.activeElement;if(a&&$('#main').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){deferred=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(deferred&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))){deferred=false;render()}},50));
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{render();scrollTo(0,0);if(route==='dump')$('#dump-in')?.focus()});
 
 /* ações */
 const goDay=k=>{st.cur=k;st.m=k.slice(0,7)};
@@ -384,6 +439,12 @@ document.addEventListener('click',e=>{
   case 'goaldel':return remove(ds.doc,d=>d.goals=(d.goals||[]).filter(x=>x.id!==ds.id),'Meta removida');
   case 'fixdel':return remove('cfg',d=>d.fixed=(d.fixed||[]).filter(x=>x.id!==ds.id),'Conta fixa removida');
   case 'carddel':return remove('cfg',d=>d.cards=(d.cards||[]).filter(x=>x.id!==ds.id),'Cartão removido');
+  case 'dfilt':return set(()=>st.df=ds.f);
+  case 'dconv':return set(()=>st.conv=st.conv===ds.id?null:ds.id);
+  case 'dpin':return upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.pin=!x.pin});
+  case 'dtag':return upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x){const i=DTAGS.findIndex(t=>t[0]===x.tag);x.tag=i+1<DTAGS.length?DTAGS[i+1][0]:''}});
+  case 'ddel':return remove('dump',d=>d.items=(d.items||[]).filter(x=>x.id!==ds.id),'Pensamento apagado');
+  case 'dclear':return remove('dump',d=>d.items=(d.items||[]).filter(x=>!x.done),'Resolvidos apagados');
   case 'txdel':return remove('f-'+st.fm,d=>d.tx=(d.tx||[]).filter(x=>x.id!==ds.id),'Lançamento removido');
   }
 });
@@ -393,6 +454,8 @@ document.addEventListener('change',e=>{
   if(k==='weight'){upd('w-'+ds.w,{goals:[]},d=>{d.weight=el.value===''?'':Math.round(+el.value*10)/10});return}
   if(k==='goal')upd(ds.doc,{goals:[]},d=>{const x=(d.goals||[]).find(x=>x.id===ds.id);if(x)x.done=el.checked});
   if(k==='note')upd('t-'+ds.d.slice(0,7),{tasks:[],goals:[]},d=>{d.notes={...(d.notes||{}),[ds.d]:el.value}});
+  if(k==='dump')upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.done=el.checked});
+  if(k==='dumptext')upd('dump',{items:[]},d=>{d.text=el.value});
   if(k==='paid')upd('f-'+st.fm,{tx:[],paid:{}},d=>{d.paid={...(d.paid||{}),[ds.id]:el.checked}});
 });
 document.addEventListener('submit',e=>{
@@ -404,6 +467,8 @@ document.addEventListener('submit',e=>{
   if(k==='tx'){if(!(n>0))return toast('Digite um valor, ex.: 1.250,00');const type=f.dataset.type==='res'?v.kind:f.dataset.type,dt=st.fm===mk(T)?key(T):st.fm+'-01';
     upd('f-'+st.fm,{tx:[],paid:{}},d=>(d.tx=d.tx||[]).push({id:uid(),type,desc:v.desc.trim(),v:n,date:dt,...(type==='gasto'?{cat:v.cat,card:v.card||''}:{})}))}
   if(k==='fixed'){if(!(n>0))return toast('Digite um valor, ex.: 120,00');upd('cfg',{fixed:[],cards:[]},c=>(c.fixed=c.fixed||[]).push({id:uid(),desc:v.desc.trim(),v:n,day:v.day||'',cat:v.cat}))}
+  if(k==='dump'){const t=(v.t||'').trim();if(!t)return;upd('dump',{items:[]},d=>(d.items=d.items||[]).push({id:uid(),t,at:Date.now(),tag:v.tag||'',done:false,pin:false}))}
+  if(k==='dconv'){const id=f.dataset.id,dt=v.d;let txt='';upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===id);if(x){txt=x.t;x.done=true;x.moved=dt}});st.conv=null;if(txt){upd('t-'+dt.slice(0,7),{tasks:[],goals:[]},d=>(d.tasks=d.tasks||[]).push({id:uid(),date:dt,title:txt,time:v.time||'',done:false}));toast('Virou tarefa em '+dlabel(dt).toLowerCase())}return}
   if(k==='card')upd('cfg',{fixed:[],cards:[]},c=>(c.cards=c.cards||[]).push({id:uid(),name:v.name.trim(),due:v.due||''}));
   document.getElementById(fid)?.focus();
 });
