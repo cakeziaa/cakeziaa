@@ -184,6 +184,8 @@ body{background:var(--night)}
 .wt input{font-size:22px;font-weight:600;max-width:120px}
 .wt .s{color:var(--muted);font-size:13px;margin:8px 0 0}
 
+/* finanças */
+.ccard{flex:none;width:20px;text-align:center;color:var(--blue);font-size:17px;line-height:1}
 /* brain dump */
 .sub{color:#b9c5e3;margin:0;font-size:15px}
 .cap{margin-top:0}
@@ -346,10 +348,11 @@ ${goalCard('t-'+m,'Metas do mês','Ex.: Ler 2 livros')}`)}
 function finView(){
   const m=st.fm,d=pk(m),f=fdoc(m),tx=f.tx||[],c=cfg(),paid=f.paid||{};
   const by=t=>tx.filter(x=>x.type===t);
-  const ent=sum(by('entrada')),gas=sum(by('gasto')),apo=sum(by('aporte')),res=sum(by('resgate')),fix=sum(c.fixed),sai=gas+fix,guard=apo-res,bal=ent-sai-guard;
-  const unpaid=c.fixed.filter(x=>!paid[x.id]);
+  const ent=sum(by('entrada')),gas=sum(by('gasto')),apo=sum(by('aporte')),res=sum(by('resgate')),fix=sum(c.fixed),sai=gas+fix,guard=apo-res,bal=ent-sai;
+  const unpaid=c.fixed.filter(x=>!paid[x.id]&&!x.card);
+  const cardTot=id=>sum(by('gasto').filter(x=>x.card===id))+sum(c.fixed.filter(x=>x.card===id));
   const reserva=Object.keys(docs).filter(k=>k.startsWith('f-')&&k<='f-'+m).reduce((s,k)=>{const t=docs[k].tx||[];return s+sum(t.filter(x=>x.type==='aporte'))-sum(t.filter(x=>x.type==='resgate'))},0);
-  const used=ent?Math.min(100,(sai+Math.max(guard,0))/ent*100):0;
+  const used=ent?Math.min(100,sai/ent*100):0;
   const cats=CATS.map(n=>[n,sum(by('gasto').filter(x=>x.cat===n))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   const txLi=x=>{const card=c.cards.find(k=>k.id===x.card);return `<li><span class="t">${esc(x.desc)} ${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}${card?` <span class="tag">${esc(card.name)}</span>`:''}${x.type==='resgate'?' <span class="tag">resgate</span>':''}</span><span class="amt">${brl(x.v)}</span><button class="x" data-act="txdel" data-id="${esc(x.id)}" aria-label="Remover">×</button></li>`};
   const list=(items,empty)=>items.length?`<ul class="list">${items.map(txLi).join('')}</ul>`:`<p class="empty">${empty}</p>`;
@@ -359,13 +362,13 @@ function finView(){
 <div class="stat"><p class="lab">Entradas</p><p class="big pos">${brl(ent)}</p></div>
 <div class="stat"><p class="lab">Saídas</p><p class="big">${brl(sai)}</p><p class="s">${c.fixed.length?(unpaid.length?`${unpaid.length} conta${unpaid.length>1?'s':''} fixa${unpaid.length>1?'s':''} a pagar`:'Todas as contas fixas pagas'):'Contas fixas + gastos'}</p></div>
 <div class="stat"><p class="lab">Guardado no mês</p><p class="big">${brl(guard)}</p><p class="s">Total na reserva: ${brl(reserva)}</p></div>
-<div class="stat hl"><p class="lab">Saldo do mês</p><p class="big ${bal<0?'':'pos'}" style="${bal<0?'color:var(--red)':''}">${brl(bal)}</p><div class="bar"><i style="width:${used}%"></i></div><p class="s">${ent?`${Math.round(used)}% das entradas já tem destino`:'Adicione suas entradas para acompanhar'}</p></div></div>
+<div class="stat hl"><p class="lab">Saldo do mês</p><p class="big ${bal<0?'':'pos'}" style="${bal<0?'color:var(--red)':''}">${brl(bal)}</p><div class="bar"><i style="width:${used}%"></i></div><p class="s">${ent?`${Math.round(used)}% das entradas já foi gasto · sem contar a reserva`:'Adicione suas entradas para acompanhar'}</p></div></div>
 <div class="g2">
 <div class="card"><div class="ch"><p class="lab">Entradas do mês</p><span class="tot">${brl(ent)}</span></div>${list(by('entrada'),'Nada lançado ainda.')}
 <form class="row" data-form="tx" data-type="entrada"><div class="f"><input class="grow" name="desc" id="in-desc" placeholder="Ex.: Salário" aria-label="Descrição" required>${val.replace('name="v"','name="v" id="in-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Contas fixas</p><span class="tot">${brl(fix)}</span></div>
-${c.fixed.length?`<ul class="list">${c.fixed.map(x=>`<li class="${paid[x.id]?'done':''}"><input type="checkbox" data-chg="paid" data-id="${esc(x.id)}" ${paid[x.id]?'checked':''} aria-label="Paga"><span class="t">${esc(x.desc)}${x.day?` <span class="tag">dia ${esc(x.day)}</span>`:''}</span><span class="amt">${brl(x.v)}</span><button class="x" data-act="fixdel" data-id="${esc(x.id)}" aria-label="Remover">×</button></li>`).join('')}</ul>`:'<p class="empty">Repetem todo mês: aluguel, internet, academia…</p>'}
-<form class="row" data-form="fixed"><div class="f"><input class="grow" name="desc" id="fx-desc" placeholder="Ex.: Aluguel" aria-label="Conta" required><input name="day" id="fx-day" type="number" min="1" max="31" placeholder="Dia" aria-label="Dia do vencimento" style="flex:0 1 80px"><select name="cat" id="fx-cat" aria-label="Categoria">${opts(CATS.map(x=>[x,x]))}</select>${val.replace('name="v"','name="v" id="fx-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
+${c.fixed.length?`<ul class="list">${c.fixed.map(x=>`${(()=>{const kc=x.card&&c.cards.find(k=>k.id===x.card);return kc?`<li><span class="ccard" title="Debitada no cartão" aria-label="Debitada no cartão">▭</span><span class="t">${esc(x.desc)} <span class="tag">no ${esc(kc.name)}</span></span>`:`<li class="${paid[x.id]?'done':''}"><input type="checkbox" data-chg="paid" data-id="${esc(x.id)}" ${paid[x.id]?'checked':''} aria-label="Paga"><span class="t">${esc(x.desc)}${x.day?` <span class="tag">dia ${esc(x.day)}</span>`:''}</span>`})()}<span class="amt">${brl(x.v)}</span><button class="x" data-act="fixdel" data-id="${esc(x.id)}" aria-label="Remover">×</button></li>`).join('')}</ul>`:'<p class="empty">Repetem todo mês: aluguel, internet, academia…</p>'}${c.cards.length?'':'<p class="tip">Cadastre um cartão em “Faturas por cartão” para lançar contas que caem no crédito.</p>'}
+<form class="row" data-form="fixed"><div class="f"><input class="grow" name="desc" id="fx-desc" placeholder="Ex.: Aluguel" aria-label="Conta" required><input name="day" id="fx-day" type="number" min="1" max="31" placeholder="Dia" aria-label="Dia do vencimento" style="flex:0 1 80px"><select name="cat" id="fx-cat" aria-label="Categoria">${opts(CATS.map(x=>[x,x]))}</select>${c.cards.length?`<select name="card" id="fx-card" aria-label="Como paga">${opts([['','Boleto / débito'],...c.cards.map(k=>[k.id,'Cartão '+k.name])])}</select>`:''}${val.replace('name="v"','name="v" id="fx-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Gastos do mês</p><span class="tot">${brl(gas)}</span></div>
 ${cats.length?cats.map(([n,v])=>`<div class="catrow"><span>${n}</span><div class="bar"><i style="width:${v/gas*100}%"></i></div><span class="amt">${brl(v)}</span></div>`).join('')+'<div style="height:6px"></div>':''}
 ${list(by('gasto'),'Nada lançado ainda.')}
@@ -373,7 +376,7 @@ ${list(by('gasto'),'Nada lançado ainda.')}
 <div class="card"><div class="ch"><p class="lab">Reserva</p><span class="tot">${brl(guard)}</span></div>${list([...by('aporte'),...by('resgate')],'Nada guardado ainda.')}
 <form class="row" data-form="tx" data-type="res"><div class="f"><input class="grow" name="desc" id="r-desc" placeholder="Ex.: Poupança" aria-label="Descrição" required><select name="kind" id="r-kind" aria-label="Tipo">${opts([['aporte','Guardar'],['resgate','Resgatar']])}</select>${val.replace('name="v"','name="v" id="r-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Faturas por cartão</p></div>
-${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k.name)}${k.due?` <span class="tag">vence dia ${esc(k.due)}</span>`:''}</span><span class="amt">${brl(sum(by('gasto').filter(x=>x.card===k.id)))}</span><button class="x" data-act="carddel" data-id="${esc(k.id)}" aria-label="Remover cartão">×</button></li>`).join('')}</ul>`:'<p class="empty">Cadastre um cartão para ver a fatura do mês.</p>'}
+${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k.name)}${k.due?` <span class="tag">vence dia ${esc(k.due)}</span>`:''}</span><span class="amt">${brl(cardTot(k.id))}</span><button class="x" data-act="carddel" data-id="${esc(k.id)}" aria-label="Remover cartão">×</button></li>`).join('')}</ul>`:'<p class="empty">Cadastre um cartão para ver a fatura do mês.</p>'}
 <form class="row" data-form="card"><div class="f"><input class="grow" name="name" id="cd-name" placeholder="Ex.: Nubank" aria-label="Nome do cartão" required><input name="due" id="cd-due" type="number" min="1" max="31" placeholder="Vencimento" aria-label="Dia do vencimento"></div><button class="add" aria-label="Adicionar">+</button></form></div>
 </div>`)}
 
@@ -466,7 +469,7 @@ document.addEventListener('submit',e=>{
   const n=money(v.v);
   if(k==='tx'){if(!(n>0))return toast('Digite um valor, ex.: 1.250,00');const type=f.dataset.type==='res'?v.kind:f.dataset.type,dt=st.fm===mk(T)?key(T):st.fm+'-01';
     upd('f-'+st.fm,{tx:[],paid:{}},d=>(d.tx=d.tx||[]).push({id:uid(),type,desc:v.desc.trim(),v:n,date:dt,...(type==='gasto'?{cat:v.cat,card:v.card||''}:{})}))}
-  if(k==='fixed'){if(!(n>0))return toast('Digite um valor, ex.: 120,00');upd('cfg',{fixed:[],cards:[]},c=>(c.fixed=c.fixed||[]).push({id:uid(),desc:v.desc.trim(),v:n,day:v.day||'',cat:v.cat}))}
+  if(k==='fixed'){if(!(n>0))return toast('Digite um valor, ex.: 120,00');upd('cfg',{fixed:[],cards:[]},c=>(c.fixed=c.fixed||[]).push({id:uid(),desc:v.desc.trim(),v:n,day:v.day||'',cat:v.cat,card:v.card||''}))}
   if(k==='dump'){const t=(v.t||'').trim();if(!t)return;upd('dump',{items:[]},d=>(d.items=d.items||[]).push({id:uid(),t,at:Date.now(),tag:v.tag||'',done:false,pin:false}))}
   if(k==='dconv'){const id=f.dataset.id,dt=v.d;let txt='';upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===id);if(x){txt=x.t;x.done=true;x.moved=dt}});st.conv=null;if(txt){upd('t-'+dt.slice(0,7),{tasks:[],goals:[]},d=>(d.tasks=d.tasks||[]).push({id:uid(),date:dt,title:txt,time:v.time||'',done:false}));toast('Virou tarefa em '+dlabel(dt).toLowerCase())}return}
   if(k==='card')upd('cfg',{fixed:[],cards:[]},c=>(c.cards=c.cards||[]).push({id:uid(),name:v.name.trim(),due:v.due||''}));
