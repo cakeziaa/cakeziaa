@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kézia's Planner</title>
-<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital.">
+<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital. Aba de projetos para organizar viagens, projetos pessoais, profissionais e hobbies com passos, prazo e orçamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,700;1,400&family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -184,6 +184,23 @@ body{background:var(--night)}
 .wt input{font-size:22px;font-weight:600;max-width:120px}
 .wt .s{color:var(--muted);font-size:13px;margin:8px 0 0}
 
+/* projetos */
+.ptag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.pgl{margin:22px 0 10px;color:#c3cde8}
+.pgrp{margin-top:22px}.pgrp summary{cursor:pointer;color:#c3cde8;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pc{display:grid;gap:8px;align-content:start;justify-items:start;text-align:left;padding:16px 18px;border-radius:18px;border:0;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:120px}
+.pc:hover{box-shadow:0 0 0 2px var(--yellow)}
+.pc b{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.pc small{color:var(--muted);font-size:13px}
+.pc .bar{width:100%}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.pf label:first-child{grid-column:1/-1}
+.pd textarea{min-height:160px}
+.plink{color:var(--blue);font-size:12.5px}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}.tabs a{font-size:15px;padding:0 12px;gap:8px;min-height:40px}.tabs a i{width:10px;height:10px}}
+.cap .tip a{color:var(--blue)}
 /* escrita livre */
 .fw .ch .tot{font-size:14px;font-weight:500;color:var(--muted)}
 .fwl{display:grid;gap:6px}
@@ -313,11 +330,11 @@ function drawSky(){
   for(let i=0;i<7;i++){const x=rnd()*w,y=rnd()*h;glow(x,y,10+rnd()*10,'rgba(90,140,255,A)',.6);g.fillStyle='#e8f0ff';g.beginPath();g.arc(x,y,1.8,0,7);g.fill()}
 }
 const skyRO=new ResizeObserver(()=>drawSky());
-function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="true"></canvas><div class="cv"><p class="date">${dlabel(key(T))}</p><h1>Kézia's <i>Planner</i></h1><nav aria-label="Seções"><a href="#planner">Planner</a><a href="#financeiro">Financeiro</a></nav></div></section>`}
+function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="true"></canvas><div class="cv"><p class="date">${dlabel(key(T))}</p><h1>Kézia's <i>Planner</i></h1><nav aria-label="Seções"><a href="#planner">Planner</a><a href="#financeiro">Finanças</a><a href="#dump">Brain dump</a><a href="#projetos">Projetos</a></nav></div></section>`}
 
 /* moldura */
 function shell(title,ctl,body){return `<header class="hd"><div class="wrap"><div class="hrow"><button class="logo" data-go="capa" aria-label="Abrir a capa"><span class="sc">Kézia's</span> planner</button>
-<nav class="tabs" aria-label="Páginas">${[['planner','Planner','#dbe8f8','#9fbde6'],['financeiro','Finanças','#fbe7a6','#e9c95a'],['dump','Brain dump','#e3dcf7','#b9a7ea']].map(([k,l,c,b])=>`<a href="#${k}" style="--c:${c};--b:${b}" ${route===k?'aria-current="page"':''}><i></i>${l}</a>`).join('')}</nav>
+<nav class="tabs" aria-label="Páginas">${[['planner','Planner','#dbe8f8','#9fbde6'],['financeiro','Finanças','#fbe7a6','#e9c95a'],['dump','Brain dump','#e3dcf7','#b9a7ea'],['projetos','Projetos','#d4efe6','#7cc7ad']].map(([k,l,c,b])=>`<a href="#${k}" style="--c:${c};--b:${b}" ${route===k?'aria-current="page"':''}><i></i>${l}</a>`).join('')}</nav>
 <span class="save" id="save" data-s="${lastS}"><i></i><span></span></span></div><h1 class="pt">${title}</h1><div class="ctl">${ctl}</div></div></header>
 <section class="band"><div class="wrap">${body}</div></section>`}
 const arrows=(p,today)=>`<div class="grp"><button class="nb ic" data-act="${p}prev" aria-label="Anterior">‹</button><button class="nb" data-act="${p}now">${today}</button><button class="nb ic" data-act="${p}next" aria-label="Próximo">›</button></div>`;
@@ -401,7 +418,7 @@ ${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k
 </div>`)}
 
 /* brain dump */
-const DTAGS=[['ideia','Ideia','#f3cf4a'],['fazer','Fazer','#8fb3ea'],['lembrar','Lembrar','#b9a7ea'],['preocupa','Preocupação','#eaa59c']];
+const DTAGS=[['ideia','Ideia','#f3cf4a'],['fazer','Fazer','#8fb3ea'],['lembrar','Lembrar','#b9a7ea'],['preocupa','Preocupação','#eaa59c'],['projeto','Projeto futuro','#7cc7ad']];
 const tagOf=t=>DTAGS.find(x=>x[0]===t);
 function dumpView(){
   const d=docs.dump||{},all=(d.items||[]).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);
@@ -412,9 +429,9 @@ function dumpView(){
   shown.forEach(x=>{const g=x.pin?'Fixados':dayName(x.at);if(g!==last){list+=`<li class="gh">${g}</li>`;last=g}
     const tg=tagOf(x.tag),hm=new Date(x.at).toTimeString().slice(0,5);
     list+=`<li class="di${x.done?' done':''}"><input type="checkbox" data-chg="dump" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="Resolvido">
-<div class="t"><span class="dt">${esc(x.t)}</span><span class="meta"><button class="tg" data-act="dtag" data-id="${esc(x.id)}" style="--c:${tg?tg[2]:'#d6deec'}" title="Mudar etiqueta">${tg?tg[1]:'+ etiqueta'}</button><span>${hm}</span>${x.moved?`<span>virou tarefa em ${+x.moved.slice(8)}/${x.moved.slice(5,7)}</span>`:''}</span>
-${st.conv===x.id?`<form class="row conv" data-form="dconv" data-id="${esc(x.id)}"><div class="f"><input type="date" name="d" id="conv-d" value="${key(T)}" aria-label="Dia da tarefa" required><input type="time" name="time" id="conv-t" aria-label="Horário (opcional)"></div><button class="add" aria-label="Criar tarefa">✓</button></form>`:''}</div>
-<span class="acts">${x.done?'':`<button class="ib" data-act="dconv" data-id="${esc(x.id)}" title="Virar tarefa" aria-label="Virar tarefa">→</button>`}<button class="ib${x.pin?' on':''}" data-act="dpin" data-id="${esc(x.id)}" title="Fixar no topo" aria-label="Fixar">★</button><button class="x" data-act="ddel" data-id="${esc(x.id)}" aria-label="Apagar">×</button></span></li>`});
+<div class="t"><span class="dt">${esc(x.t)}</span><span class="meta"><button class="tg" data-act="dtag" data-id="${esc(x.id)}" style="--c:${tg?tg[2]:'#d6deec'}" title="Mudar etiqueta">${tg?tg[1]:'+ etiqueta'}</button><span>${hm}</span>${x.moved?`<span>virou tarefa em ${+x.moved.slice(8)}/${x.moved.slice(5,7)}</span>`:''}${x.proj?`<a class="plink" href="#projetos" data-act="popen" data-id="${esc(x.proj)}">virou projeto</a>`:''}</span>
+${st.conv===x.id?`<form class="row conv" data-form="dconv" data-id="${esc(x.id)}"><div class="f"><input type="date" name="d" id="conv-d" value="${key(T)}" aria-label="Dia da tarefa" required><input type="time" name="time" id="conv-t" aria-label="Horário (opcional)"></div><button class="add" aria-label="Criar tarefa">✓</button></form>`:''}${st.pconv===x.id?`<form class="row conv" data-form="dproj" data-id="${esc(x.id)}"><div class="f"><select name="type" id="pconv-type" aria-label="Tipo de projeto">${PTYPES.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><button class="add" aria-label="Criar projeto">✓</button></form>`:''}</div>
+<span class="acts">${x.done?'':`<button class="ib" data-act="dconv" data-id="${esc(x.id)}" title="Virar tarefa" aria-label="Virar tarefa">→</button><button class="ib" data-act="dpconv" data-id="${esc(x.id)}" title="Virar projeto" aria-label="Virar projeto">◆</button>`}<button class="ib${x.pin?' on':''}" data-act="dpin" data-id="${esc(x.id)}" title="Fixar no topo" aria-label="Fixar">★</button><button class="x" data-act="ddel" data-id="${esc(x.id)}" aria-label="Apagar">×</button></span></li>`});
   const cnt=t=>open.filter(x=>x.tag===t).length;
   return shell('Brain dump',`<p class="sub">Tire da cabeça e jogue aqui. Depois você organiza.</p>`,`
 <form class="card cap" data-form="dump"><div class="row" style="margin:0"><div class="f"><input name="t" id="dump-in" placeholder="O que está na sua cabeça?" aria-label="Novo pensamento" autocomplete="off" required></div><button class="add" aria-label="Guardar">+</button></div>
@@ -422,17 +439,51 @@ ${st.conv===x.id?`<form class="row conv" data-form="dconv" data-id="${esc(x.id)}
 <div class="filt">${[['tudo',`Tudo · ${open.length}`],...DTAGS.map(([k,l])=>[k,`${l} · ${cnt(k)}`]),['feitos',`Resolvidos · ${done.length}`]].map(([k,l])=>`<button data-act="dfilt" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
 <div class="g2 dg"><div class="card"><div class="ch"><p class="lab">${f==='feitos'?'Resolvidos':'Pensamentos'}</p>${f==='feitos'&&done.length?'<button class="lk" data-act="dclear">Apagar resolvidos</button>':''}</div>
 ${shown.length?`<ul class="list dl">${list}</ul>`:`<p class="empty">${f==='feitos'?'Nada resolvido ainda.':'Cabeça vazia por aqui. Escreva o que vier, sem filtro.'}</p>`}
-<p class="tip">Marque quando resolver, use → para virar tarefa no planner e ★ para fixar no topo.</p></div>
+<p class="tip">Marque quando resolver, use → para virar tarefa no planner, ◆ para virar projeto e ★ para fixar no topo.</p></div>
 <div class="card fw"><div class="ch"><p class="lab">Escrita livre</p><span class="tot">${dlabel(key(T))}</span></div><textarea id="dump-text" data-chg="dumpday" data-d="${key(T)}" placeholder="Escreva sem parar, do jeito que vier… Fica guardado no dia de hoje." aria-label="Escrita livre de hoje" style="min-height:220px">${esc((d.days||{})[key(T)]||'')}</textarea>
 ${(()=>{const past=Object.entries(d.days||{}).filter(([k,t])=>k!==key(T)&&t.trim()).sort((a,b)=>b[0].localeCompare(a[0]));const old=(d.text||'').trim();if(!past.length&&!old)return'';
 return `<p class="lab nxl">Dias anteriores</p><div class="fwl">${past.map(([k,t])=>`<details><summary><b>${dlabel(k)}</b><span>${esc(t.trim().split('\n')[0].slice(0,70))}</span></summary><textarea data-chg="dumpday" data-d="${k}" aria-label="Escrita de ${dlabel(k)}">${esc(t)}</textarea></details>`).join('')}${old?`<details><summary><b>Antes das datas</b><span>${esc(old.split('\n')[0].slice(0,70))}</span></summary><textarea data-chg="dumptext" aria-label="Escrita sem data">${esc(d.text)}</textarea></details>`:''}</div>`})()}</div></div>`)}
 
+/* projetos */
+const PTYPES=[['viagem','Viagem','#cfe3fb','#2c5f9e'],['pessoal','Pessoal','#e3dcf7','#5b4a93'],['profissional','Profissional','#fbe7a6','#7a5a00'],['hobby','Hobby','#d4efe6','#2c6b55']];
+const PSTAT=[['andamento','Em andamento'],['planejando','Planejando'],['pausado','Pausado'],['concluido','Concluído']];
+const ptype=t=>PTYPES.find(x=>x[0]===t)||PTYPES[1];
+const ptag=t=>{const x=ptype(t);return `<span class="ptag" style="background:${x[2]};color:${x[3]}">${x[1]}</span>`};
+const pshort=k=>{const d=pk(k);return `${d.getDate()} de ${MES[d.getMonth()].slice(0,3)}${d.getFullYear()!==T.getFullYear()?' '+d.getFullYear():''}`};
+function projView(){
+  const all=(docs.proj||{}).list||[],pr=all.find(x=>x.id===st.proj);
+  if(pr)return projDetail(pr);
+  const f=st.pf||'todos',shown=all.filter(x=>f==='todos'||x.type===f);
+  const ideas=((docs.dump||{}).items||[]).filter(x=>x.tag==='projeto'&&!x.done).length;
+  const pcard=x=>{const st_=x.steps||[],dn=st_.filter(s=>s.done).length;return `<button class="pc" data-act="popen" data-id="${esc(x.id)}">${ptag(x.type)}<b>${esc(x.name)}</b>${st_.length?`<span class="bar"><i style="width:${dn/st_.length*100}%"></i></span><small>${dn} de ${st_.length} passos</small>`:'<small>Sem passos ainda</small>'}${x.due?`<small>até ${pshort(x.due)}</small>`:''}</button>`};
+  const groups=PSTAT.map(([k,l])=>[k,l,shown.filter(x=>(x.status||'planejando')===k)]).filter(g=>g[2].length);
+  return shell('Projetos',`<p class="sub">Viagens, projetos pessoais, profissionais e hobbies.</p>`,`
+<form class="card cap" data-form="proj"><div class="row" style="margin:0"><div class="f"><input class="grow" name="name" id="proj-name" placeholder="Novo projeto, ex.: Viagem para o Chile" aria-label="Nome do projeto" autocomplete="off" required><select name="type" id="proj-type" aria-label="Tipo">${PTYPES.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><button class="add" aria-label="Criar projeto">+</button></div>
+${ideas?`<p class="tip"><a href="#dump" data-act="pideas">Você tem ${ideas} ideia${ideas>1?'s':''} de projeto no Brain dump</a> — use ◆ lá para trazer para cá.</p>`:''}</form>
+<div class="filt">${[['todos',`Todos · ${all.length}`],...PTYPES.map(([k,l])=>[k,`${l} · ${all.filter(x=>x.type===k).length}`])].map(([k,l])=>`<button data-act="pfilt" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+${groups.length?groups.map(([k,l,a])=>k==='concluido'?`<details class="pgrp"><summary class="lab">${l} · ${a.length}</summary><div class="pgrid">${a.map(pcard).join('')}</div></details>`:`<p class="lab pgl">${l}</p><div class="pgrid">${a.map(pcard).join('')}</div>`).join(''):`<div class="card"><p class="empty">${all.length?'Nenhum projeto desse tipo.':'Nenhum projeto ainda. Crie um acima ou traga uma ideia do Brain dump com ◆.'}</p></div>`}`)}
+function projDetail(x){
+  const steps=x.steps||[],dn=steps.filter(s=>s.done).length,id=esc(x.id);
+  const opt=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('');
+  return shell(esc(x.name),`<div class="grp"><button class="nb" data-act="pback">‹ Projetos</button></div>`,`
+<div class="g2 pd"><div class="card"><div class="ch"><p class="lab">Sobre o projeto</p>${ptag(x.type)}</div>
+<div class="pf"><label>Nome<input data-chg="pfield" data-f="name" data-id="${id}" value="${esc(x.name)}" required></label>
+<label>Tipo<select data-chg="pfield" data-f="type" data-id="${id}">${opt(PTYPES,x.type)}</select></label>
+<label>Situação<select data-chg="pfield" data-f="status" data-id="${id}">${opt(PSTAT,x.status||'planejando')}</select></label>
+<label>${x.type==='viagem'?'Data da viagem':'Prazo'}<input type="date" data-chg="pfield" data-f="due" data-id="${id}" value="${esc(x.due||'')}"></label>
+<label>Orçamento<input inputmode="decimal" placeholder="R$ 0,00" data-chg="pfield" data-f="budget" data-id="${id}" value="${x.budget?brl(x.budget):''}"></label></div>
+<p class="lab nxl">Anotações</p><textarea data-chg="pfield" data-f="notes" data-id="${id}" placeholder="${x.type==='viagem'?'Destino, hospedagem, roteiro, documentos…':'Ideias, links, referências…'}" aria-label="Anotações do projeto">${esc(x.notes||'')}</textarea>
+<button class="lk" data-act="pdel" data-id="${id}" style="margin-top:12px">Apagar projeto</button></div>
+<div class="card"><div class="ch"><p class="lab">Próximos passos</p><span class="tot">${steps.length?`${dn}/${steps.length}`:''}</span></div>
+${steps.length?`<div class="bar" style="margin-bottom:8px"><i style="width:${dn/steps.length*100}%"></i></div><ul class="list">${steps.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" data-chg="pstep" data-p="${id}" data-id="${esc(s.id)}" ${s.done?'checked':''} aria-label="Feito"><span class="t">${esc(s.t)}</span><button class="x" data-act="pstepdel" data-p="${id}" data-id="${esc(s.id)}" aria-label="Remover passo">×</button></li>`).join('')}</ul>`:`<p class="empty">Quebre em passos pequenos: o primeiro passo pode ser bem simples.</p>`}
+<form class="row" data-form="pstep" data-p="${id}"><div class="f"><input class="grow" name="t" id="pstep-in" placeholder="${x.type==='viagem'?'Ex.: Pesquisar passagens':'Ex.: Pesquisar referências'}" aria-label="Novo passo" required></div><button class="add" aria-label="Adicionar passo">+</button></form></div></div>`)}
+
 /* render */
 const hot=window.claude?.hot;
 function render(){
-  route=location.hash.slice(1)||'planner';if(!['capa','planner','financeiro','dump'].includes(route))route=route==='tarefas'||route==='anual'?'planner':'planner';
+  route=location.hash.slice(1)||'planner';if(!['capa','planner','financeiro','dump','projetos'].includes(route))route=route==='tarefas'||route==='anual'?'planner':'planner';
   skyRO.disconnect();
-  $('#main').innerHTML={capa:capaView,planner:plannerView,financeiro:finView,dump:dumpView}[route]();
+  $('#main').innerHTML={capa:capaView,planner:plannerView,financeiro:finView,dump:dumpView,projetos:projView}[route]();
   if(route==='capa')skyRO.observe($('#sky'));
   const tw=$('.week .today');if(tw&&tw.parentNode.scrollWidth>tw.parentNode.clientWidth)tw.parentNode.scrollLeft=tw.offsetLeft-tw.parentNode.offsetLeft;
   status(lastS);hot?.snapshot?.(()=>({st}));
@@ -469,6 +520,13 @@ document.addEventListener('click',e=>{
   case 'dpin':return upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.pin=!x.pin});
   case 'dtag':return upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x){const i=DTAGS.findIndex(t=>t[0]===x.tag);x.tag=i+1<DTAGS.length?DTAGS[i+1][0]:''}});
   case 'ddel':return remove('dump',d=>d.items=(d.items||[]).filter(x=>x.id!==ds.id),'Pensamento apagado');
+  case 'dpconv':return set(()=>st.pconv=st.pconv===ds.id?null:ds.id);
+  case 'popen':e.preventDefault();st.proj=ds.id;if(location.hash!=='#projetos'){location.hash='projetos';return}return set(()=>scrollTo(0,0));
+  case 'pback':return set(()=>st.proj=null);
+  case 'pfilt':return set(()=>st.pf=ds.f);
+  case 'pideas':e.preventDefault();st.df='projeto';location.hash='dump';return;
+  case 'pstepdel':return remove('proj',d=>{const x=(d.list||[]).find(x=>x.id===ds.p);if(x)x.steps=(x.steps||[]).filter(s=>s.id!==ds.id)},'Passo removido');
+  case 'pdel':st.proj=null;return remove('proj',d=>d.list=(d.list||[]).filter(x=>x.id!==ds.id),'Projeto apagado');
   case 'dclear':return remove('dump',d=>d.items=(d.items||[]).filter(x=>!x.done),'Resolvidos apagados');
   case 'txdel':return remove(ds.doc||'f-'+st.fm,d=>d.tx=(d.tx||[]).filter(x=>x.id!==ds.id),'Lançamento removido');
   }
@@ -480,15 +538,18 @@ document.addEventListener('change',e=>{
   if(k==='goal')upd(ds.doc,{goals:[]},d=>{const x=(d.goals||[]).find(x=>x.id===ds.id);if(x)x.done=el.checked});
   if(k==='note')upd('t-'+ds.d.slice(0,7),{tasks:[],goals:[]},d=>{d.notes={...(d.notes||{}),[ds.d]:el.value}});
   if(k==='cardclose'){upd('cfg',{fixed:[],cards:[]},c=>{const x=(c.cards||[]).find(x=>x.id===ds.id);if(x)x.close=el.value?String(Math.min(31,Math.max(1,parseInt(el.value)||1))):''});return}
+  if(k==='pstep')upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===ds.p),s=x&&(x.steps||[]).find(s=>s.id===ds.id);if(s)s.done=el.checked});
+  if(k==='pfield'){const f=ds.f;let v=el.value;if(f==='name'&&!v.trim())return render();if(f==='budget')v=v.trim()?money(v)||'':'';upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===ds.id);if(x)x[f]=f==='name'?v.trim():v});return}
   if(k==='gpay'){const n=$('#g-n');n.hidden=!(el.value==='credito'||el.value.startsWith('c:'));if(n.hidden)n.value="";return}
   if(k==='dump')upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.done=el.checked});
   if(k==='dumptext')upd('dump',{items:[]},d=>{d.text=el.value});
   if(k==='dumpday')upd('dump',{items:[]},d=>{d.days={...(d.days||{}),[ds.d]:el.value}});
   if(k==='paid')upd('f-'+st.fm,{tx:[],paid:{}},d=>{d.paid={...(d.paid||{}),[ds.id]:el.checked}});
 });
+const set0=fn=>{fn();render()};
 document.addEventListener('submit',e=>{
   const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();if(!ready())return;
-  const v=Object.fromEntries(new FormData(f)),fid=f.querySelector('input').id;
+  const v=Object.fromEntries(new FormData(f)),fid=f.querySelector('input,select')?.id;
   if(k==='task'){const t=(v.t||'').trim(),dt=f.dataset.d;if(!t)return;upd('t-'+dt.slice(0,7),{tasks:[],goals:[]},d=>(d.tasks=d.tasks||[]).push({id:uid(),date:dt,title:t,time:v.time||'',done:false}))}
   if(k==='goal'){const t=(v.t||'').trim();if(!t)return;upd(f.dataset.doc,{goals:[]},d=>(d.goals=d.goals||[]).push({id:uid(),t,done:false}))}
   const n=money(v.v);
@@ -498,6 +559,9 @@ document.addEventListener('submit',e=>{
   if(k==='fixed'){if(!(n>0))return toast('Digite um valor, ex.: 120,00');upd('cfg',{fixed:[],cards:[]},c=>(c.fixed=c.fixed||[]).push({id:uid(),desc:v.desc.trim(),v:n,day:v.day||'',cat:v.cat,card:v.card||''}))}
   if(k==='dump'){const t=(v.t||'').trim();if(!t)return;upd('dump',{items:[]},d=>(d.items=d.items||[]).push({id:uid(),t,at:Date.now(),tag:v.tag||'',done:false,pin:false}))}
   if(k==='dconv'){const id=f.dataset.id,dt=v.d;let txt='';upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===id);if(x){txt=x.t;x.done=true;x.moved=dt}});st.conv=null;if(txt){upd('t-'+dt.slice(0,7),{tasks:[],goals:[]},d=>(d.tasks=d.tasks||[]).push({id:uid(),date:dt,title:txt,time:v.time||'',done:false}));toast('Virou tarefa em '+dlabel(dt).toLowerCase())}return}
+  if(k==='proj'){const nid=uid();upd('proj',{list:[]},d=>(d.list=d.list||[]).push({id:nid,name:v.name.trim(),type:v.type,status:'planejando',created:Date.now(),steps:[],notes:''}));set0(()=>st.proj=nid);return $('#pstep-in')?.focus()}
+  if(k==='pstep'){const t=(v.t||'').trim();if(!t)return;upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===f.dataset.p);if(x)(x.steps=x.steps||[]).push({id:uid(),t,done:false})})}
+  if(k==='dproj'){const id=f.dataset.id,nid=uid();let txt='';upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===id);if(x){txt=x.t;x.done=true;x.proj=nid}});st.pconv=null;if(txt)upd('proj',{list:[]},d=>(d.list=d.list||[]).push({id:nid,name:txt,type:v.type,status:'planejando',created:Date.now(),steps:[],notes:''}));toast('Virou projeto — está na aba Projetos');return}
   if(k==='card')upd('cfg',{fixed:[],cards:[]},c=>(c.cards=c.cards||[]).push({id:uid(),name:v.name.trim(),close:v.close||'',due:v.due||''}));
   document.getElementById(fid)?.focus();
 });
