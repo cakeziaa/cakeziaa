@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kézia's Planner</title>
-<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital. Aba de projetos para organizar viagens, projetos pessoais, profissionais e hobbies com passos, prazo e orçamento.">
+<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital. Aba de projetos para organizar viagens, projetos pessoais, profissionais e hobbies com passos, prazo e orçamento. Estante para acompanhar séries, livros e filmes do ano, com metas e notas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,700;1,400&family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -201,6 +201,25 @@ body{background:var(--night)}
 .plink{color:var(--blue);font-size:12.5px}
 @media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}.tabs a{font-size:15px;padding:0 12px;gap:8px;min-height:40px}.tabs a i{width:10px;height:10px}}
 .cap .tip a{color:var(--blue)}
+/* estante */
+.big small{font-size:.55em;color:var(--muted);font-weight:500}
+.mgoal{display:flex;align-items:center;gap:6px;margin-top:8px}
+.mgoal input{width:64px;min-height:30px!important;padding:2px 8px!important;font-size:14px!important}
+.stats+.cap{margin-top:16px}
+.mstrip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:64px;margin-top:6px;align-items:end}
+.mstrip div{display:grid;grid-template-rows:14px 1fr 14px;height:100%;text-align:center;font-size:10px;color:var(--muted)}
+.mstrip i{align-self:end;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.mstrip b{font-weight:600;color:var(--ink)}
+.mstrip .now span{color:var(--ink);font-weight:700}
+.mg{margin-top:16px;align-items:start}
+.mi{align-items:flex-start!important}
+.mic{font-size:18px;line-height:1.4;flex:none}
+.mi .t{display:grid;gap:6px}
+.mi select,.mprog{min-height:30px!important;padding:2px 8px!important;font-size:13px!important;width:auto}
+.mprog{max-width:140px}
+.stars{display:inline-flex}
+.stars button{background:none;border:0;padding:0 1px;font-size:18px;color:#cdd5e4;cursor:pointer;line-height:1}
+.stars button.on{color:#e0a92a}
 /* escrita livre */
 .fw .ch .tot{font-size:14px;font-weight:500;color:var(--muted)}
 .fwl{display:grid;gap:6px}
@@ -330,11 +349,11 @@ function drawSky(){
   for(let i=0;i<7;i++){const x=rnd()*w,y=rnd()*h;glow(x,y,10+rnd()*10,'rgba(90,140,255,A)',.6);g.fillStyle='#e8f0ff';g.beginPath();g.arc(x,y,1.8,0,7);g.fill()}
 }
 const skyRO=new ResizeObserver(()=>drawSky());
-function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="true"></canvas><div class="cv"><p class="date">${dlabel(key(T))}</p><h1>Kézia's <i>Planner</i></h1><nav aria-label="Seções"><a href="#planner">Planner</a><a href="#financeiro">Finanças</a><a href="#dump">Brain dump</a><a href="#projetos">Projetos</a></nav></div></section>`}
+function capaView(){return `<section id="capa"><canvas id="sky" aria-hidden="true"></canvas><div class="cv"><p class="date">${dlabel(key(T))}</p><h1>Kézia's <i>Planner</i></h1><nav aria-label="Seções"><a href="#planner">Planner</a><a href="#financeiro">Finanças</a><a href="#dump">Brain dump</a><a href="#projetos">Projetos</a><a href="#estante">Estante</a></nav></div></section>`}
 
 /* moldura */
 function shell(title,ctl,body){return `<header class="hd"><div class="wrap"><div class="hrow"><button class="logo" data-go="capa" aria-label="Abrir a capa"><span class="sc">Kézia's</span> planner</button>
-<nav class="tabs" aria-label="Páginas">${[['planner','Planner','#dbe8f8','#9fbde6'],['financeiro','Finanças','#fbe7a6','#e9c95a'],['dump','Brain dump','#e3dcf7','#b9a7ea'],['projetos','Projetos','#d4efe6','#7cc7ad']].map(([k,l,c,b])=>`<a href="#${k}" style="--c:${c};--b:${b}" ${route===k?'aria-current="page"':''}><i></i>${l}</a>`).join('')}</nav>
+<nav class="tabs" aria-label="Páginas">${[['planner','Planner','#dbe8f8','#9fbde6'],['financeiro','Finanças','#fbe7a6','#e9c95a'],['dump','Brain dump','#e3dcf7','#b9a7ea'],['projetos','Projetos','#d4efe6','#7cc7ad'],['estante','Estante','#fbd9d3','#e58f80']].map(([k,l,c,b])=>`<a href="#${k}" style="--c:${c};--b:${b}" ${route===k?'aria-current="page"':''}><i></i>${l}</a>`).join('')}</nav>
 <span class="save" id="save" data-s="${lastS}"><i></i><span></span></span></div><h1 class="pt">${title}</h1><div class="ctl">${ctl}</div></div></header>
 <section class="band"><div class="wrap">${body}</div></section>`}
 const arrows=(p,today)=>`<div class="grp"><button class="nb ic" data-act="${p}prev" aria-label="Anterior">‹</button><button class="nb" data-act="${p}now">${today}</button><button class="nb ic" data-act="${p}next" aria-label="Próximo">›</button></div>`;
@@ -478,12 +497,35 @@ function projDetail(x){
 ${steps.length?`<div class="bar" style="margin-bottom:8px"><i style="width:${dn/steps.length*100}%"></i></div><ul class="list">${steps.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" data-chg="pstep" data-p="${id}" data-id="${esc(s.id)}" ${s.done?'checked':''} aria-label="Feito"><span class="t">${esc(s.t)}</span><button class="x" data-act="pstepdel" data-p="${id}" data-id="${esc(s.id)}" aria-label="Remover passo">×</button></li>`).join('')}</ul>`:`<p class="empty">Quebre em passos pequenos: o primeiro passo pode ser bem simples.</p>`}
 <form class="row" data-form="pstep" data-p="${id}"><div class="f"><input class="grow" name="t" id="pstep-in" placeholder="${x.type==='viagem'?'Ex.: Pesquisar passagens':'Ex.: Pesquisar referências'}" aria-label="Novo passo" required></div><button class="add" aria-label="Adicionar passo">+</button></form></div></div>`)}
 
+/* estante */
+const MK=[['livro','Livro','Livros','📖'],['serie','Série','Séries','📺'],['filme','Filme','Filmes','🎬']];
+const MS=k=>[['andamento',k==='livro'?'Lendo':'Assistindo'],['quero',k==='livro'?'Quero ler':'Quero ver'],['terminado',k==='livro'?'Lido':k==='serie'?'Terminada':'Visto'],['abandonado','Abandonei']];
+const mky=()=>st.my||Math.max(2027,T.getFullYear());
+function mediaView(){
+  const y=mky(),id='media-'+y,d=docs[id]||{},all=d.items||[],goals=d.goals||{},f=st.mf||'tudo';
+  const shown=all.filter(x=>f==='tudo'||x.kind===f);
+  const done=k=>all.filter(x=>x.kind===k&&x.status==='terminado').length;
+  const stars=x=>`<span class="stars" role="group" aria-label="Nota">${[1,2,3,4,5].map(n=>`<button data-act="mrate" data-y="${y}" data-id="${esc(x.id)}" data-n="${n}" class="${(x.rating||0)>=n?'on':''}" aria-label="${n} estrela${n>1?'s':''}">★</button>`).join('')}</span>`;
+  const li=x=>{const k=MK.find(m=>m[0]===x.kind)||MK[0];return `<li class="mi"><span class="mic" aria-hidden="true">${k[3]}</span><div class="t"><span class="dt">${esc(x.title)}</span><span class="meta"><select data-chg="mstat" data-y="${y}" data-id="${esc(x.id)}" aria-label="Situação">${MS(x.kind).map(([v,l])=>`<option value="${v}" ${x.status===v?'selected':''}>${l}</option>`).join('')}</select>
+${x.status==='andamento'?`<input class="mprog" data-chg="mprog" data-y="${y}" data-id="${esc(x.id)}" value="${esc(x.prog||'')}" placeholder="${x.kind==='livro'?'Ex.: pág. 120':x.kind==='serie'?'Ex.: T2 ep. 5':'Ex.: parei em 1h'}" aria-label="Onde parei">`:''}
+${x.status==='terminado'?stars(x)+(x.end?`<span>${MES[+x.end.slice(5,7)-1]}</span>`:''):''}</span></div><button class="x" data-act="mdel" data-y="${y}" data-id="${esc(x.id)}" aria-label="Remover">×</button></li>`};
+  const sec=(st_,label)=>{const a=shown.filter(x=>x.status===st_);return a.length?`<div class="card"><div class="ch"><p class="lab">${label}</p><span class="tot">${a.length}</span></div><ul class="list">${a.map(li).join('')}</ul></div>`:''};
+  const fin=shown.filter(x=>x.status==='terminado').sort((a,b)=>String(b.end||'').localeCompare(String(a.end||'')));
+  const byM=MES.map((n,i)=>[n,fin.filter(x=>x.end&&+x.end.slice(5,7)===i+1)]);
+  const months=`<div class="mstrip">${byM.map(([n,a],i)=>`<div class="${y===T.getFullYear()&&i===T.getMonth()?'now':''}"><b>${a.length||''}</b><i style="height:${Math.min(100,a.length*20)}%"></i><span title="${n}">${n[0].toUpperCase()}</span></div>`).join('')}</div>`;
+  return shell(`Estante ${y}`,arrows('my','Ano atual').replace('>Ano atual<',`>${Math.max(2027,T.getFullYear())}<`),`
+<div class="stats">${MK.map(([k,,pl])=>{const g=+goals[k]||0,n=done(k);return `<div class="stat"><p class="lab">${pl}</p><p class="big">${n}${g?`<small> / ${g}</small>`:''}</p>${g?`<div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div>`:''}<label class="s mgoal">Meta <input type="number" min="0" max="999" data-chg="mgoal" data-y="${y}" data-k="${k}" value="${g||''}" placeholder="—" aria-label="Meta de ${pl.toLowerCase()} em ${y}"></label></div>`}).join('')}
+<div class="stat hl"><p class="lab">Terminados em ${y}</p><p class="big">${all.filter(x=>x.status==='terminado').length}</p>${months}</div></div>
+<form class="card cap" data-form="media" data-y="${y}"><div class="row" style="margin:0"><div class="f"><input class="grow" name="t" id="media-in" placeholder="Nome do livro, série ou filme" aria-label="Título" autocomplete="off" required><select name="kind" id="media-kind" aria-label="Tipo">${MK.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><select name="status" id="media-st" aria-label="Situação"><option value="quero">Quero</option><option value="andamento">Começando</option><option value="terminado">Terminei</option></select></div><button class="add" aria-label="Adicionar">+</button></div></form>
+<div class="filt">${[['tudo',`Tudo · ${all.length}`],...MK.map(([k,,pl])=>[k,`${pl} · ${all.filter(x=>x.kind===k).length}`])].map(([k,l])=>`<button data-act="mfilt" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+${shown.length?`<div class="g2 mg">${sec('andamento',f==='livro'?'Lendo agora':f==='tudo'?'Agora':'Assistindo agora')}${sec('quero','Quero '+(f==='livro'?'ler':f==='tudo'?'ver / ler':'ver'))}${fin.length?`<div class="card"><div class="ch"><p class="lab">Terminados</p><span class="tot">${fin.length}</span></div><ul class="list">${fin.map(li).join('')}</ul></div>`:''}${sec('abandonado','Abandonei')}</div>`:`<div class="card" style="margin-top:16px"><p class="empty">Nada por aqui ainda. Adicione o que você quer ler e assistir em ${y}.</p></div>`}`)}
+
 /* render */
 const hot=window.claude?.hot;
 function render(){
-  route=location.hash.slice(1)||'planner';if(!['capa','planner','financeiro','dump','projetos'].includes(route))route=route==='tarefas'||route==='anual'?'planner':'planner';
+  route=location.hash.slice(1)||'planner';if(!['capa','planner','financeiro','dump','projetos','estante'].includes(route))route=route==='tarefas'||route==='anual'?'planner':'planner';
   skyRO.disconnect();
-  $('#main').innerHTML={capa:capaView,planner:plannerView,financeiro:finView,dump:dumpView,projetos:projView}[route]();
+  $('#main').innerHTML={capa:capaView,planner:plannerView,financeiro:finView,dump:dumpView,projetos:projView,estante:mediaView}[route]();
   if(route==='capa')skyRO.observe($('#sky'));
   const tw=$('.week .today');if(tw&&tw.parentNode.scrollWidth>tw.parentNode.clientWidth)tw.parentNode.scrollLeft=tw.offsetLeft-tw.parentNode.offsetLeft;
   status(lastS);hot?.snapshot?.(()=>({st}));
@@ -527,6 +569,12 @@ document.addEventListener('click',e=>{
   case 'pideas':e.preventDefault();st.df='projeto';location.hash='dump';return;
   case 'pstepdel':return remove('proj',d=>{const x=(d.list||[]).find(x=>x.id===ds.p);if(x)x.steps=(x.steps||[]).filter(s=>s.id!==ds.id)},'Passo removido');
   case 'pdel':st.proj=null;return remove('proj',d=>d.list=(d.list||[]).filter(x=>x.id!==ds.id),'Projeto apagado');
+  case 'myprev':return set(()=>st.my=mky()-1);
+  case 'mynext':return set(()=>st.my=mky()+1);
+  case 'mynow':return set(()=>st.my=null);
+  case 'mfilt':return set(()=>st.mf=ds.f);
+  case 'mrate':return upd('media-'+ds.y,{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.rating=x.rating===+ds.n?0:+ds.n});
+  case 'mdel':return remove('media-'+ds.y,d=>d.items=(d.items||[]).filter(x=>x.id!==ds.id),'Removido da estante');
   case 'dclear':return remove('dump',d=>d.items=(d.items||[]).filter(x=>!x.done),'Resolvidos apagados');
   case 'txdel':return remove(ds.doc||'f-'+st.fm,d=>d.tx=(d.tx||[]).filter(x=>x.id!==ds.id),'Lançamento removido');
   }
@@ -540,6 +588,9 @@ document.addEventListener('change',e=>{
   if(k==='cardclose'){upd('cfg',{fixed:[],cards:[]},c=>{const x=(c.cards||[]).find(x=>x.id===ds.id);if(x)x.close=el.value?String(Math.min(31,Math.max(1,parseInt(el.value)||1))):''});return}
   if(k==='pstep')upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===ds.p),s=x&&(x.steps||[]).find(s=>s.id===ds.id);if(s)s.done=el.checked});
   if(k==='pfield'){const f=ds.f;let v=el.value;if(f==='name'&&!v.trim())return render();if(f==='budget')v=v.trim()?money(v)||'':'';upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===ds.id);if(x)x[f]=f==='name'?v.trim():v});return}
+  if(k==='mstat')upd('media-'+ds.y,{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x){x.status=el.value;if(el.value==='terminado'&&!x.end)x.end=+ds.y===T.getFullYear()?key(T):ds.y+'-12-31'}});
+  if(k==='mprog')upd('media-'+ds.y,{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.prog=el.value});
+  if(k==='mgoal')upd('media-'+ds.y,{items:[]},d=>{d.goals={...(d.goals||{}),[ds.k]:Math.max(0,parseInt(el.value)||0)}});
   if(k==='gpay'){const n=$('#g-n');n.hidden=!(el.value==='credito'||el.value.startsWith('c:'));if(n.hidden)n.value="";return}
   if(k==='dump')upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.done=el.checked});
   if(k==='dumptext')upd('dump',{items:[]},d=>{d.text=el.value});
@@ -562,6 +613,7 @@ document.addEventListener('submit',e=>{
   if(k==='proj'){const nid=uid();upd('proj',{list:[]},d=>(d.list=d.list||[]).push({id:nid,name:v.name.trim(),type:v.type,status:'planejando',created:Date.now(),steps:[],notes:''}));set0(()=>st.proj=nid);return $('#pstep-in')?.focus()}
   if(k==='pstep'){const t=(v.t||'').trim();if(!t)return;upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===f.dataset.p);if(x)(x.steps=x.steps||[]).push({id:uid(),t,done:false})})}
   if(k==='dproj'){const id=f.dataset.id,nid=uid();let txt='';upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===id);if(x){txt=x.t;x.done=true;x.proj=nid}});st.pconv=null;if(txt)upd('proj',{list:[]},d=>(d.list=d.list||[]).push({id:nid,name:txt,type:v.type,status:'planejando',created:Date.now(),steps:[],notes:''}));toast('Virou projeto — está na aba Projetos');return}
+  if(k==='media'){const t=(v.t||'').trim(),y=f.dataset.y;if(!t)return;upd('media-'+y,{items:[]},d=>(d.items=d.items||[]).push({id:uid(),title:t,kind:v.kind,status:v.status,added:Date.now(),...(v.status==='terminado'?{end:+y===T.getFullYear()?key(T):y+'-01-01'}:{})}))}
   if(k==='card')upd('cfg',{fixed:[],cards:[]},c=>(c.cards=c.cards||[]).push({id:uid(),name:v.name.trim(),close:v.close||'',due:v.due||''}));
   document.getElementById(fid)?.focus();
 });
