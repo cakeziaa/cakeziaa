@@ -184,6 +184,16 @@ body{background:var(--night)}
 .wt input{font-size:22px;font-weight:600;max-width:120px}
 .wt .s{color:var(--muted);font-size:13px;margin:8px 0 0}
 
+/* escrita livre */
+.fw .ch .tot{font-size:14px;font-weight:500;color:var(--muted)}
+.fwl{display:grid;gap:6px}
+.fwl details{border:1px solid var(--line);border-radius:12px;background:#fff}
+.fwl summary{cursor:pointer;padding:10px 12px;display:grid;gap:2px;list-style:none}
+.fwl summary::-webkit-details-marker{display:none}
+.fwl summary b{font-weight:600;font-size:14px}
+.fwl summary span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fwl details[open] summary span{display:none}
+.fwl textarea{margin:0 10px 10px;width:calc(100% - 20px);min-height:140px}
 /* finanças */
 .nxl{margin:14px 0 2px;font-size:11.5px}
 .nx .t,.nx .amt{color:var(--muted)}
@@ -413,7 +423,9 @@ ${st.conv===x.id?`<form class="row conv" data-form="dconv" data-id="${esc(x.id)}
 <div class="g2 dg"><div class="card"><div class="ch"><p class="lab">${f==='feitos'?'Resolvidos':'Pensamentos'}</p>${f==='feitos'&&done.length?'<button class="lk" data-act="dclear">Apagar resolvidos</button>':''}</div>
 ${shown.length?`<ul class="list dl">${list}</ul>`:`<p class="empty">${f==='feitos'?'Nada resolvido ainda.':'Cabeça vazia por aqui. Escreva o que vier, sem filtro.'}</p>`}
 <p class="tip">Marque quando resolver, use → para virar tarefa no planner e ★ para fixar no topo.</p></div>
-<div class="card"><div class="ch"><p class="lab">Escrita livre</p></div><textarea id="dump-text" data-chg="dumptext" placeholder="Escreva sem parar, do jeito que vier…" aria-label="Escrita livre" style="min-height:280px">${esc(d.text||'')}</textarea></div></div>`)}
+<div class="card fw"><div class="ch"><p class="lab">Escrita livre</p><span class="tot">${dlabel(key(T))}</span></div><textarea id="dump-text" data-chg="dumpday" data-d="${key(T)}" placeholder="Escreva sem parar, do jeito que vier… Fica guardado no dia de hoje." aria-label="Escrita livre de hoje" style="min-height:220px">${esc((d.days||{})[key(T)]||'')}</textarea>
+${(()=>{const past=Object.entries(d.days||{}).filter(([k,t])=>k!==key(T)&&t.trim()).sort((a,b)=>b[0].localeCompare(a[0]));const old=(d.text||'').trim();if(!past.length&&!old)return'';
+return `<p class="lab nxl">Dias anteriores</p><div class="fwl">${past.map(([k,t])=>`<details><summary><b>${dlabel(k)}</b><span>${esc(t.trim().split('\n')[0].slice(0,70))}</span></summary><textarea data-chg="dumpday" data-d="${k}" aria-label="Escrita de ${dlabel(k)}">${esc(t)}</textarea></details>`).join('')}${old?`<details><summary><b>Antes das datas</b><span>${esc(old.split('\n')[0].slice(0,70))}</span></summary><textarea data-chg="dumptext" aria-label="Escrita sem data">${esc(d.text)}</textarea></details>`:''}</div>`})()}</div></div>`)}
 
 /* render */
 const hot=window.claude?.hot;
@@ -471,6 +483,7 @@ document.addEventListener('change',e=>{
   if(k==='gpay'){const n=$('#g-n');n.hidden=!(el.value==='credito'||el.value.startsWith('c:'));if(n.hidden)n.value="";return}
   if(k==='dump')upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.done=el.checked});
   if(k==='dumptext')upd('dump',{items:[]},d=>{d.text=el.value});
+  if(k==='dumpday')upd('dump',{items:[]},d=>{d.days={...(d.days||{}),[ds.d]:el.value}});
   if(k==='paid')upd('f-'+st.fm,{tx:[],paid:{}},d=>{d.paid={...(d.paid||{}),[ds.id]:el.checked}});
 });
 document.addEventListener('submit',e=>{
