@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kézia's Planner</title>
-<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital. Aba de projetos para organizar viagens, projetos pessoais, profissionais e hobbies com passos, prazo e orçamento. Estante para acompanhar séries, livros e filmes do ano, com metas e notas.">
+<meta name="claude:search" content="Planner pessoal com tema de noite estrelada: capa de céu com via láctea e páginas em azul-noite com cartões claros e destaques amarelos. Abre na visão do ano, com as metas de cada mês dentro dos quadrados dos meses, e leva ao calendário do mês, à semana com peso e metas da semana, e ao dia; tem também controle financeiro com entradas, saídas, contas fixas, gastos, reserva e faturas. Há ainda um brain dump para despejar pensamentos rápidos, etiquetar e transformar em tarefas. Parece uma agenda ou bullet journal digital. Aba de projetos para organizar viagens, projetos pessoais, profissionais e hobbies com passos, prazo e orçamento. Habit tracker semanal. Estante para acompanhar séries, livros e filmes do ano, com metas e notas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,700;1,400&family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -220,6 +220,25 @@ body{background:var(--night)}
 .stars{display:inline-flex}
 .stars button{background:none;border:0;padding:0 1px;font-size:18px;color:#cdd5e4;cursor:pointer;line-height:1}
 .stars button.on{color:#e0a92a}
+/* hábitos */
+.hab{margin-top:12px}
+.htw{overflow-x:auto;margin:0 -4px}
+.ht{border-collapse:collapse;width:100%;min-width:480px}
+.ht th,.ht td{padding:4px 2px;text-align:center;font-weight:500}
+.ht thead th{font-size:12.5px;color:var(--muted)}
+.ht thead th small{display:block;font-size:11px}
+.ht thead th.td{color:var(--blue);font-weight:700}
+.ht tbody th{text-align:left;font-size:15px;padding-right:10px;max-width:220px}
+.hn2{display:block;overflow-wrap:anywhere}
+.ht tbody tr{border-top:1px solid var(--line)}
+.hb{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.hb.td{border-color:var(--blue)}
+.hb.on{background:var(--blue);border-color:var(--blue)}
+.hc{font-size:13px;color:var(--muted);white-space:nowrap;padding-left:6px!important}
+.hc.ok{color:#2b7a4b;font-weight:700}
+@media(max-width:600px){.ht{min-width:0}.ht tr{display:grid;grid-template-columns:repeat(7,1fr) 38px 28px;align-items:center}
+.ht thead th:first-child{display:none}.ht tbody th{grid-column:1/-1;padding:8px 2px 2px;max-width:none}
+.hb{width:30px;height:30px}.htw{margin:0}}
 /* escrita livre */
 .fw .ch .tot{font-size:14px;font-weight:500;color:var(--muted)}
 .fwl{display:grid;gap:6px}
@@ -380,7 +399,7 @@ function plannerView(){
 ${ts.length?`<ul class="list">${ts.map(x=>`<li class="${x.done?'done':''}"><input type="checkbox" data-chg="task" data-d="${k}" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="Concluída"><span class="t">${x.time?`<span class="time">${esc(x.time)}</span><br>`:''}${esc(x.title)}</span></li>`).join('')}</ul>`:'<p class="free">Livre</p>'}
 <form data-form="task" data-d="${k}"><input name="t" id="q-${k}" placeholder="+ Tarefa" aria-label="Nova tarefa em ${dlabel(k)}" required></form></div>`}).join('')}</div>
 <p class="hint">Toque no dia para abrir o dia.<span class="mob"> Deslize para os lados para ver a semana toda.</span></p>
-<div class="wx"><div class="card wt"><p class="lab">Peso da semana</p><div class="wr"><input id="wt-${sk}" data-chg="weight" data-w="${sk}" type="number" step="0.1" min="0" inputmode="decimal" value="${esc(wd.weight??'')}" placeholder="0,0" aria-label="Peso da semana em kg"><span>kg</span></div>${diff}</div>${goalCard('w-'+sk,'Metas da semana','Ex.: Treinar 3 vezes')}</div>`)}
+<div class="wx"><div class="card wt"><p class="lab">Peso da semana</p><div class="wr"><input id="wt-${sk}" data-chg="weight" data-w="${sk}" type="number" step="0.1" min="0" inputmode="decimal" value="${esc(wd.weight??'')}" placeholder="0,0" aria-label="Peso da semana em kg"><span>kg</span></div>${diff}</div>${goalCard('w-'+sk,'Metas da semana','Ex.: Treinar 3 vezes')}</div>${habitCard(sk,days,wd)}`)}
   if(st.view==='dia'){
     const k=st.cur,ts=tasksOn(k),h=hol(k),note=tdoc(k.slice(0,7)).notes?.[k]||'';
     return shell(dlabel(k),seg()+arrows('d','Hoje'),`<div class="g2"><div class="card"><div class="ch"><p class="lab">Tarefas</p><span class="cnt">${ts.filter(x=>x.done).length} de ${ts.length}</span></div>${h?`<p class="empty" style="color:var(--red)">Feriado: ${h}</p>`:''}
@@ -520,6 +539,17 @@ ${x.status==='terminado'?stars(x)+(x.end?`<span>${MES[+x.end.slice(5,7)-1]}</spa
 <div class="filt">${[['tudo',`Tudo · ${all.length}`],...MK.map(([k,,pl])=>[k,`${pl} · ${all.filter(x=>x.kind===k).length}`])].map(([k,l])=>`<button data-act="mfilt" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
 ${shown.length?`<div class="g2 mg">${sec('andamento',f==='livro'?'Lendo agora':f==='tudo'?'Agora':'Assistindo agora')}${sec('quero','Quero '+(f==='livro'?'ler':f==='tudo'?'ver / ler':'ver'))}${fin.length?`<div class="card"><div class="ch"><p class="lab">Terminados</p><span class="tot">${fin.length}</span></div><ul class="list">${fin.map(li).join('')}</ul></div>`:''}${sec('abandonado','Abandonei')}</div>`:`<div class="card" style="margin-top:16px"><p class="empty">Nada por aqui ainda. Adicione o que você quer ler e assistir em ${y}.</p></div>`}`)}
 
+/* hábitos */
+const DL=['D','S','T','Q','Q','S','S'];
+function habitCard(sk,days,wd){
+  const hs=((docs.habits||{}).list||[]).filter(h=>(!h.from||h.from<=sk)&&(!h.end||sk<h.end)),hd=wd.hab||{},tk=key(T);
+  const rows=hs.map(h=>{const done=hd[h.id]||[],n=days.filter(k=>done.includes(k)).length,tg=+h.target||7;
+    return `<tr><th scope="row"><span class="hn2">${esc(h.name)}</span></th>${days.map((k,i)=>`<td><button class="hb${done.includes(k)?' on':''}${k===tk?' td':''}" data-act="hab" data-w="${sk}" data-h="${esc(h.id)}" data-d="${k}" aria-pressed="${done.includes(k)}" aria-label="${esc(h.name)} — ${dlabel(k)}">${done.includes(k)?'✓':''}</button></td>`).join('')}<td class="hc${n>=tg?' ok':''}">${n}/${tg}</td><td><button class="x" data-act="habdel" data-w="${sk}" data-h="${esc(h.id)}" aria-label="Remover hábito ${esc(h.name)}">×</button></td></tr>`}).join('');
+  return `<div class="card hab"><div class="ch"><p class="lab">Hábitos da semana</p>${hs.length?`<span class="tot">${hs.filter(h=>(hd[h.id]||[]).filter(k=>days.includes(k)).length>=(+h.target||7)).length}/${hs.length} cumpridos</span>`:''}</div>
+${hs.length?`<div class="htw"><table class="ht"><thead><tr><th></th>${days.map((k,i)=>`<th scope="col" class="${k===tk?'td':''}">${DL[i]}<small>${pk(k).getDate()}</small></th>`).join('')}<th scope="col">Meta</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">Adicione hábitos para marcar a cada dia: beber água, ler 10 páginas, caminhar…</p>'}
+<form class="row" data-form="habit" data-w="${sk}"><div class="f"><input class="grow" name="t" id="hab-in" placeholder="Novo hábito" aria-label="Novo hábito" required autocomplete="off"><select name="target" id="hab-tg" aria-label="Vezes por semana">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}">${n===7?'Todo dia':n+'x por semana'}</option>`).join('')}</select></div><button class="add" aria-label="Adicionar hábito">+</button></form>
+${hs.length?'<p class="tip">Os hábitos continuam nas próximas semanas. Remover um hábito tira ele desta semana em diante, sem apagar o histórico.</p>':''}</div>`}
+
 /* render */
 const hot=window.claude?.hot;
 function render(){
@@ -575,6 +605,8 @@ document.addEventListener('click',e=>{
   case 'mfilt':return set(()=>st.mf=ds.f);
   case 'mrate':return upd('media-'+ds.y,{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===ds.id);if(x)x.rating=x.rating===+ds.n?0:+ds.n});
   case 'mdel':return remove('media-'+ds.y,d=>d.items=(d.items||[]).filter(x=>x.id!==ds.id),'Removido da estante');
+  case 'hab':return upd('w-'+ds.w,{goals:[]},d=>{const h=d.hab={...(d.hab||{})},a=new Set(h[ds.h]||[]);a.has(ds.d)?a.delete(ds.d):a.add(ds.d);h[ds.h]=[...a]});
+  case 'habdel':return remove('habits',d=>{const x=(d.list||[]).find(x=>x.id===ds.h);if(!x)return;if(x.from&&x.from>=ds.w)d.list=d.list.filter(y=>y.id!==ds.h);else x.end=ds.w},'Hábito removido');
   case 'dclear':return remove('dump',d=>d.items=(d.items||[]).filter(x=>!x.done),'Resolvidos apagados');
   case 'txdel':return remove(ds.doc||'f-'+st.fm,d=>d.tx=(d.tx||[]).filter(x=>x.id!==ds.id),'Lançamento removido');
   }
@@ -614,6 +646,7 @@ document.addEventListener('submit',e=>{
   if(k==='pstep'){const t=(v.t||'').trim();if(!t)return;upd('proj',{list:[]},d=>{const x=(d.list||[]).find(x=>x.id===f.dataset.p);if(x)(x.steps=x.steps||[]).push({id:uid(),t,done:false})})}
   if(k==='dproj'){const id=f.dataset.id,nid=uid();let txt='';upd('dump',{items:[]},d=>{const x=(d.items||[]).find(x=>x.id===id);if(x){txt=x.t;x.done=true;x.proj=nid}});st.pconv=null;if(txt)upd('proj',{list:[]},d=>(d.list=d.list||[]).push({id:nid,name:txt,type:v.type,status:'planejando',created:Date.now(),steps:[],notes:''}));toast('Virou projeto — está na aba Projetos');return}
   if(k==='media'){const t=(v.t||'').trim(),y=f.dataset.y;if(!t)return;upd('media-'+y,{items:[]},d=>(d.items=d.items||[]).push({id:uid(),title:t,kind:v.kind,status:v.status,added:Date.now(),...(v.status==='terminado'?{end:+y===T.getFullYear()?key(T):y+'-01-01'}:{})}))}
+  if(k==='habit'){const t=(v.t||'').trim();if(!t)return;upd('habits',{list:[]},d=>(d.list=d.list||[]).push({id:uid(),name:t,target:+v.target||7,from:f.dataset.w}))}
   if(k==='card')upd('cfg',{fixed:[],cards:[]},c=>(c.cards=c.cards||[]).push({id:uid(),name:v.name.trim(),close:v.close||'',due:v.due||''}));
   document.getElementById(fid)?.focus();
 });
