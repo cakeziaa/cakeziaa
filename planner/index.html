@@ -217,6 +217,13 @@ body{background:var(--night)}
 .mi .t{display:grid;gap:6px}
 .mi select,.mprog{min-height:30px!important;padding:2px 8px!important;font-size:13px!important;width:auto}
 .mprog{max-width:140px}
+.fv{border-top:0!important;padding-top:0!important;display:block!important}
+.lk.fvb{padding:0 0 6px;color:var(--blue)}
+.fil .tag{background:#fff}
+.fil{list-style:none;margin:0 0 8px;padding:4px 12px;border-radius:12px;background:var(--sky)}
+.fil li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.fil li:first-child{border-top:0}
+.fil .t{flex:1}.fil small{color:var(--muted)}
 .tag.sea{background:#fbd9d3;color:#8a3a2c}
 .msea{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
 .msea input{width:52px;min-height:30px!important;padding:2px 6px!important;font-size:13px!important}
@@ -454,7 +461,8 @@ ${list(by('gasto'),'Nada lançado ainda.')}${(()=>{const nx=tx.filter(x=>x.type=
 <div class="card"><div class="ch"><p class="lab">Reserva</p><span class="tot">${brl(guard)}</span></div>${list([...by('aporte'),...by('resgate')],'Nada guardado ainda.')}
 <form class="row" data-form="tx" data-type="res"><div class="f"><input class="grow" name="desc" id="r-desc" placeholder="Ex.: Poupança" aria-label="Descrição" required><select name="kind" id="r-kind" aria-label="Tipo">${opts([['aporte','Guardar'],['resgate','Resgatar']])}</select>${val.replace('name="v"','name="v" id="r-v"')}</div><button class="add" aria-label="Adicionar">+</button></form></div>
 <div class="card"><div class="ch"><p class="lab">Faturas por cartão</p></div>
-${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k.name)}<span class="cdays"><label>fecha dia <input type="number" min="1" max="31" data-chg="cardclose" data-id="${esc(k.id)}" value="${esc(k.close||'')}" aria-label="Dia de fechamento do ${esc(k.name)}"></label>${k.due?`<span>vence dia ${esc(k.due)}</span>`:''}</span></span><span class="amt">${brl(cardTot(k.id))}</span><button class="x" data-act="carddel" data-id="${esc(k.id)}" aria-label="Remover cartão">×</button></li>`).join('')}</ul>`:'<p class="empty">Cadastre um cartão para ver a fatura do mês.</p>'}
+${c.cards.length?`<ul class="list">${c.cards.map(k=>`<li><span class="t">${esc(k.name)}<span class="cdays"><label>fecha dia <input type="number" min="1" max="31" data-chg="cardclose" data-id="${esc(k.id)}" value="${esc(k.close||'')}" aria-label="Dia de fechamento do ${esc(k.name)}"></label>${k.due?`<span>vence dia ${esc(k.due)}</span>`:''}</span></span><span class="amt">${brl(cardTot(k.id))}</span><button class="x" data-act="carddel" data-id="${esc(k.id)}" aria-label="Remover cartão">×</button></li>${(()=>{const its=[...c.fixed.filter(x=>x.card===k.id).map(x=>({...x,fixa:1})),...by('gasto').filter(x=>x.card===k.id&&(x.pay||'credito')==='credito')],op=(st.copen||[]).includes(k.id);
+return `<li class="fv"><button class="lk fvb" data-act="copen" data-id="${esc(k.id)}" aria-expanded="${op}">${op?'Esconder fatura':`Ver o que está na fatura${its.length?` (${its.length})`:''}`}</button>${op?(its.length?`<ul class="fil">${its.map(x=>`<li><span class="t">${esc(x.desc)}${x.fixa?' <span class="tag">conta fixa</span>':''}${x.pn>1?` <span class="tag parc">${x.pi}/${x.pn} de ${brl(x.full)}</span>`:''}${!x.fixa&&x.date?` <small>${+String(x.date).slice(8)}/${String(x.date).slice(5,7)}</small>`:''}</span><span class="amt">${brl(x.v)}</span></li>`).join('')}</ul>`:'<p class="empty">Nada nesta fatura ainda.</p>'):''}</li>`})()}`).join('')}</ul>`:'<p class="empty">Cadastre um cartão para ver a fatura do mês.</p>'}
 <form class="row" data-form="card"><div class="f"><input class="grow" name="name" id="cd-name" placeholder="Ex.: Nubank" aria-label="Nome do cartão" required><input name="close" id="cd-close" type="number" min="1" max="31" placeholder="Fecha dia" aria-label="Dia de fechamento" style="flex:0 1 110px"><input name="due" id="cd-due" type="number" min="1" max="31" placeholder="Vence dia" aria-label="Dia do vencimento" style="flex:0 1 110px"></div><button class="add" aria-label="Adicionar">+</button></form></div>
 </div>`)}
 
@@ -589,6 +597,7 @@ document.addEventListener('click',e=>{
   case 'taskdel':return remove('t-'+ds.d.slice(0,7),d=>d.tasks=(d.tasks||[]).filter(x=>x.id!==ds.id),'Tarefa removida');
   case 'goaldel':return remove(ds.doc,d=>d.goals=(d.goals||[]).filter(x=>x.id!==ds.id),'Meta removida');
   case 'fixdel':return remove('cfg',d=>d.fixed=(d.fixed||[]).filter(x=>x.id!==ds.id),'Conta fixa removida');
+  case 'copen':return set(()=>{const a=new Set(st.copen||[]);a.has(ds.id)?a.delete(ds.id):a.add(ds.id);st.copen=[...a]});
   case 'carddel':return remove('cfg',d=>d.cards=(d.cards||[]).filter(x=>x.id!==ds.id),'Cartão removido');
   case 'dfilt':return set(()=>st.df=ds.f);
   case 'dconv':return set(()=>st.conv=st.conv===ds.id?null:ds.id);
