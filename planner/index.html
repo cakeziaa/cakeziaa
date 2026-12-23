@@ -224,6 +224,9 @@ body{background:var(--night)}
 .fil li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .fil li:first-child{border-top:0}
 .fil .t{flex:1}.fil small{color:var(--muted)}
+.ygoals{margin-top:18px}
+.ygoals .ch{gap:14px}
+.ygoals .yb{flex:1;max-width:260px;margin-left:auto}
 .tag.sea{background:#fbd9d3;color:#8a3a2c}
 .msea{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
 .msea input{width:52px;min-height:30px!important;padding:2px 6px!important;font-size:13px!important}
@@ -398,7 +401,8 @@ function plannerView(){
   const tk=key(T),c=pk(st.cur);
   if(st.view==='ano'){const y=st.y;
     return shell(`Planner ${y}`,seg()+arrows('y','Este ano'),`<div class="year">${MES.map((n,i)=>{const m=`${y}-${pad(i+1)}`,g=tdoc(m).goals||[];return `<div class="mcard${m===mk(T)?' now':''}"><button class="mh" data-act="month" data-m="${m}" aria-label="Abrir ${n}"><b>${cap(n)}</b><span>${g.length?g.filter(x=>x.done).length+' de '+g.length+' · ':''}abrir ›</span></button>${goalUl('t-'+m,g,'Sem metas ainda')}<form data-form="goal" data-doc="t-${m}"><input name="t" id="mg-${m}" placeholder="+ Meta" aria-label="Nova meta de ${n}" required></form></div>`}).join('')}</div>
-<p class="hint">Escreva as metas dentro de cada mês. Toque no nome do mês para abrir o calendário.</p>`)}
+<p class="hint">Escreva as metas dentro de cada mês. Toque no nome do mês para abrir o calendário.</p>
+<div class="ygoals">${(()=>{const g=docs['y-'+y]?.goals||[],dn=g.filter(x=>x.done).length;return goalCard('y-'+y,`Metas de ${y}`,'Nova meta do ano').replace('</p><span class="cnt">',`</p>${g.length?`<div class="bar yb"><i style="width:${dn/g.length*100}%"></i></div>`:''}<span class="cnt">`)})()}</div>`)}
   if(st.view==='semana'){
     const s=pk(sunday(st.cur)),e=addDays(s,6);
     const title=`Semana de ${s.getDate()}${s.getMonth()!==e.getMonth()?' de '+MES[s.getMonth()]:''} a ${e.getDate()} de ${MES[e.getMonth()]}`;
