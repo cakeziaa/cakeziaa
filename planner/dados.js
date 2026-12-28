@@ -9,7 +9,10 @@ const STP=[['ideia','Ideias'],['fazendo','Fazendo'],['revisao','Revisando'],['pu
 const CRIT=[['c1','Vagas na área de dados'],['c2','Custo de vida'],['c3','Facilidade do visto'],['c4','Idioma'],['c5','Segurança']];
 const NOTA=[['','Sem nota'],['1','1, ruim'],['2','2'],['3','3, ok'],['4','4'],['5','5, ótimo']];
 const TIPOA=['Prova','Trabalho','Seminário','Projeto','Leitura','Data importante'];
+const OBRAS=['Série','Filme','Livro'];
+const ESTR=[['','Sem nota'],...[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(n=>[String(n),String(n).replace('.',',')+(n===1||n===.5?' estrela':' estrelas')])];
 const T={
+ obra:['Série, filme ou livro',[['titulo','Título!','texto'],['tipo','Tipo',OBRAS],['st','Situação',[['feito','Já terminei'],['agora','Vendo ou lendo agora'],['quero','Quero ver ou ler']]],['data','Quando terminei','data'],['grau','Nota',ESTR],['temp','Temporada (se for série)','texto'],['autor','Autoria ou direção','texto'],['nota','O que achei','area']]],
  ev:['Compromisso',[['titulo','O quê!','texto'],['data','Dia!','data'],['area','Área',AREAS],['hora','Começa','hora'],['fim','Termina','hora'],['nota','Observações','area']]],
  task:['Tarefa',[['titulo','Tarefa!','texto'],['data','Dia (vazio = sem data)','data'],['area','Área',AREAS],['prio','Prioridade',[['','Normal'],['alta','Alta']]],['nota','Observações','area']]],
  meta:['Meta',[['titulo','Meta!','texto'],['ano','Ano!','num'],['mes','Período',[['','Ano todo'],...['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'].map((m,i)=>[String(i+1),m])]]]],
@@ -71,5 +74,6 @@ function exemplo(hoje){
  const v=a('viagem',{titulo:'Salvador',data:dia(38),fim:dia(43),o0:900,o1:1100,o2:600,o3:250,o4:350,o5:150});a('viagem',{titulo:'Buenos Aires',data:dia(190),fim:dia(196),o0:1600,o1:1500,o2:900,o4:500});
  [['Chegada e check-in',38,'14:00','Rio Vermelho'],['Pôr do sol no farol',38,'17:30','Farol da Barra'],['Pelourinho a pé',39,'09:00','Centro Histórico'],['Praia',40,'08:30','Itapuã'],['Mercado Modelo',41,'10:00','Comércio']].forEach(([titulo,d,hora,lugar])=>a('rot',{p:v,titulo,data:dia(d),hora,lugar}));
  [['Passagem de ida e volta',842,'Passagens'],['Sinal da pousada',400,'Hospedagem']].forEach(([titulo,valor,cat])=>a('gasto',{p:v,titulo,valor,cat,data:dia(-6)}));a('res',{p:v,titulo:'Voo de ida',tipo:'Passagem',data:dia(38),cod:'EXEMPLO'});a('res',{p:v,titulo:'Pousada, 5 noites',tipo:'Hospedagem',data:dia(38)});
+ [['Dom Casmurro','Livro','feito',-20,'5','Machado de Assis','Terminei sem saber em quem acreditar.'],['O Auto da Compadecida','Filme','feito',-9,'5','Guel Arraes','Rever em família é ainda melhor.'],['Dark','Série','feito',-45,'4.5','','Anotar a árvore genealógica ajuda.','1'],['Cidade de Deus','Filme','feito',-70,'4.5','Fernando Meirelles',''],['Torto Arado','Livro','feito',-100,'4','Itamar Vieira Junior',''],['Black Mirror','Série','agora',0,'','','','2'],['A Hora da Estrela','Livro','agora',0,'','Clarice Lispector',''],['Central do Brasil','Filme','quero',0,'','Walter Salles',''],['Vidas Secas','Livro','quero',0,'','Graciliano Ramos','']].forEach(([titulo,tipo,st,d,grau,autor,nota,temp])=>a('obra',{titulo,tipo,st,data:st==='feito'?dia(d):'',grau,autor,nota,temp:temp||''}));
  let k=0;for(const c in MALA)MALA[c].forEach(titulo=>a('mala',{p:v,titulo,cat:c,done:k++<4}));
  return o}

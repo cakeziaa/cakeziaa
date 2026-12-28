@@ -24,13 +24,13 @@ const num=s=>{s=String(s).replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/
 const quando=s=>{const n=dif(hoje(),s);return n===0?'hoje':n===1?'amanhã':n===-1?'ontem':n>0?'em '+n+' dias':'há '+-n+' dias'};
 const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-const IC={capa:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9v6M14.5 9v6"/>',planner:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',financas:'<path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/>',governanca:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',faculdade:'<path d="M2 9l10-5 10 5-10 5zM6 11.500v5c3 2.500 9 2.500 12 0v-5M22 9v6"/>',projetos:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>',viagens:'<path d="M21 3L3 10.500l7 3.500 3.500 7z"/><path d="M10 14L21 3"/>',mais:'<path d="M12 5v14M5 12h14"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',esq:'<path d="M14.500 6l-6 6 6 6"/>',dir:'<path d="M9.500 6l6 6-6 6"/>',busca:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',lapis:'<path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const IC={capa:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9v6M14.5 9v6"/>',planner:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',financas:'<path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/>',governanca:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',faculdade:'<path d="M2 9l10-5 10 5-10 5zM6 11.500v5c3 2.500 9 2.500 12 0v-5M22 9v6"/>',projetos:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>',viagens:'<path d="M21 3L3 10.500l7 3.500 3.500 7z"/><path d="M10 14L21 3"/>',estante:'<path d="M4 4h4.500v16H4zM8.500 7H13v13H8.500zM14.500 6.800l3.600-1 3.400 13.200-3.600 1z"/>',mais:'<path d="M12 5v14M5 12h14"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',esq:'<path d="M14.500 6l-6 6 6 6"/>',dir:'<path d="M9.500 6l6 6-6 6"/>',busca:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',lapis:'<path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const SEC=[['planner','Planner'],['financas','Finanças'],['governanca','Governança mundial'],['faculdade','Faculdade'],['projetos','Projetos'],['viagens','Viagens']];
+const SEC=[['planner','Planner'],['financas','Finanças'],['governanca','Governança mundial'],['faculdade','Faculdade'],['projetos','Projetos'],['viagens','Viagens'],['estante','Estante']];
 
 // ---------- estado e gravação ----------
 let real=new Map,demo=null,pronto=false,col=null,local=false,sujo=false,erro='';
-const V={rota:'capa',pv:'mes',d:hoje(),fin:'resumo',ym:hoje().slice(0,7),fy:+hoje().slice(0,4),fs:+hoje().slice(5,7)<7?1:2,proj:'',via:'',vt:'roteiro',gt:'plano'};
+const V={rota:'capa',pv:'mes',d:hoje(),fin:'resumo',ym:hoje().slice(0,7),fy:+hoje().slice(0,4),fs:+hoje().slice(5,7)<7?1:2,proj:'',via:'',vt:'roteiro',gt:'plano',eo:'Tudo',ey:+hoje().slice(0,4)};
 const S=()=>demo||real;
 const L=(t,f)=>[...S().values()].filter(x=>x.t===t&&(!f||f(x)));
 const um=id=>S().get(id);
@@ -133,7 +133,7 @@ const porData=(a,b)=>(a.data||'9999').localeCompare(b.data||'9999')||(a.hora||'~
 
 // ---------- capa ----------
 const G={olho:['...........','..##...##..','..##...##..','..##...##..','..##...##..','..##...##..','..##...##..','..##...##..','..##...##..','...........'],pisca:['','','','','','..##...##..','..##...##..'],feliz:['','','...#....#..','..#.#..#.#.','','','..#.....#..','...#####...'],
-planner:['..#.....#..','.#########.','.#########.','.#.......#.','.#.#.#.#.#.','.#.......#.','.#.#.#.#.#.','.#.......#.','.#########.'],financas:['.........##','.........##','......##.##','......##.##','...##.##.##','...##.##.##','##.##.##.##','##.##.##.##'],governanca:['...#####...','..#..#..#..','.#...#...#.','.#########.','.#...#...#.','.#...#...#.','.#########.','..#..#..#..','...#####...'],faculdade:['','.....#.....','...#####...','.#########.','###########','.#########.','...#####..#','..#.....#.#','..#.....#.#','...#####...'],projetos:['','','..#...#.#..','.#....#..#.','#....#....#','.#..#....#.','..#.#...#..'],viagens:['.....#.....','.....#.....','....###....','...#####...','..#######..','.###.#.###.','##...#...##','.....#.....','....###....']};
+planner:['..#.....#..','.#########.','.#########.','.#.......#.','.#.#.#.#.#.','.#.......#.','.#.#.#.#.#.','.#.......#.','.#########.'],financas:['.........##','.........##','......##.##','......##.##','...##.##.##','...##.##.##','##.##.##.##','##.##.##.##'],governanca:['...#####...','..#..#..#..','.#...#...#.','.#########.','.#...#...#.','.#...#...#.','.#########.','..#..#..#..','...#####...'],faculdade:['','.....#.....','...#####...','.#########.','###########','.#########.','...#####..#','..#.....#.#','..#.....#.#','...#####...'],projetos:['','','..#...#.#..','.#....#..#.','#....#....#','.#..#....#.','..#.#...#..'],viagens:['.....#.....','.....#.....','....###....','...#####...','..#######..','.###.#.###.','##...#...##','.....#.....','....###....'],estante:['...#...#...','....#.#....','###########','#.........#','#...##....#','#...####..#','#...##....#','#.........#','###########']};
 function led(n){const g=G[n],y0=n==='olho'||n==='pisca'||n==='feliz'?1:Math.floor((11-g.length)/2);$$('.led').forEach(r=>{const x=r.dataset.c-1,y=r.dataset.r-1-y0;r.classList.toggle('on',g[y]?.[x]==='#')})}
 function robo(){let q='';for(let r=0;r<13;r++)for(let c=0;c<13;c++)if(Math.hypot(r-6,c-6)<6.9)q+=`<rect class="led" data-r="${r}" data-c="${c}" x="${149+c*14.6}" y="${95+r*14.6}" width="12.4" height="12.4" rx="2"/>`;
 return`<div class="robo"><svg viewBox="0 0 440 440" role="img" aria-label="Robô redondo com rosto de painel de LED"><defs><linearGradient id="cs" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#eceeed"/><stop offset="1" stop-color="#aeb4b5"/></linearGradient><radialGradient id="vd" cx=".38" cy=".3"><stop stop-color="#23262b"/><stop offset="1" stop-color="#08090b"/></radialGradient></defs>
@@ -142,14 +142,14 @@ return`<div class="robo"><svg viewBox="0 0 440 440" role="img" aria-label="Robô
 function capa(){
  const h=new Date().getHours(),d=hoje(),l=noDia(d),tk=l.filter(x=>x.k==='task'&&!x.ok).length,agora=new Date().toTimeString().slice(0,5),pr=l.find(x=>x.hora&&x.hora>=agora&&!x.ok),ym=d.slice(0,7),f=mesFin(ym);
  const pend=L('aval',x=>!x.done&&x.data>=d).length,at=L('task',x=>!x.done&&x.data&&x.data<d).length,vi=L('viagem',x=>x.fim>=d).sort(porData)[0],pj=L('proj',x=>x.st!=='publicado').length,et=L('etapa'),alvo=um('plano');
- const sub={planner:tk?pl(tk,'tarefa hoje','tarefas hoje'):'Nada pendente hoje',financas:S().size&&(f.ent||f.sai)?(f.saldo<0?'Faltam ':'Sobram ')+R0(Math.abs(f.saldo)):'Organizar o mês',governanca:et.length?pct(et.filter(x=>x.done).length,et.length)+'% do caminho':alvo?.titulo||'Planejar a mudança',faculdade:pend?pl(pend,'entrega à frente','entregas à frente'):'Sem entregas',projetos:pj?pl(pj,'em aberto','em aberto'):'Começar um projeto',viagens:vi?vi.titulo+(vi.data>d?', '+quando(vi.data):', agora'):'Planejar uma viagem'};
+ const sub={planner:tk?pl(tk,'tarefa hoje','tarefas hoje'):'Nada pendente hoje',financas:S().size&&(f.ent||f.sai)?(f.saldo<0?'Faltam ':'Sobram ')+R0(Math.abs(f.saldo)):'Organizar o mês',governanca:et.length?pct(et.filter(x=>x.done).length,et.length)+'% do caminho':alvo?.titulo||'Planejar a mudança',faculdade:pend?pl(pend,'entrega à frente','entregas à frente'):'Sem entregas',projetos:pj?pl(pj,'em aberto','em aberto'):'Começar um projeto',estante:(n=>n?pl(n,'título','títulos')+' no ano':'Séries, filmes e livros')(L('obra',x=>x.st==='feito'&&x.data?.startsWith(d.slice(0,4))).length),viagens:vi?vi.titulo+(vi.data>d?', '+quando(vi.data):', agora'):'Planejar uma viagem'};
  return`<div class="capa"><svg class="trilhas" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${['M40 0v90h170v60h-120v-40','M290 0v110h140v-70h180','M470 240V130h210','M900 0v130h120V60h200v70h150','M860 220l150 20-20 90h-110','M0 520h150v110h170v130','M180 760V590l210-30v120','M480 560v110h230v90','M960 760V560h120v-90h90','M1160 760v-60h240','M330 400h120v70'].map((p,i)=>`<path d="${p}"/><path class="p" d="${p}" style="animation-delay:${-i*1.7}s"/>`).join('')}</svg><svg id="fios" aria-hidden="true"></svg>
  <div class="ola"><p>${cap(F(d,{weekday:'long',day:'numeric',month:'long'}))}</p><h1>${h<5||h>=18?'Boa noite':h<12?'Bom dia':'Boa tarde'}, Kézia.</h1><p><b>${tk?`Você tem ${pl(tk,'tarefa','tarefas')} hoje${pr?` e ${e(pr.titulo)} às ${pr.hora}`:''}.`:pr?`Hoje tem ${e(pr.titulo)} às ${pr.hora}.`:'Sua agenda de hoje está livre.'}</b>${at?` ${pl(at,'tarefa ficou','tarefas ficaram')} de dias anteriores.`:''}</p>
  <form class="linha" data-q="task" data-b="${e(JSON.stringify({data:'hoje'}))}"><input id="qcapa" placeholder="O que preciso fazer hoje?" aria-label="Nova tarefa para hoje" autocomplete="off" enterkeyhint="done"><button aria-label="Adicionar tarefa">${ic('mais')}</button></form>
  ${pronto&&!demo&&!real.size?`<button class="lk" style="margin-top:12px" data-a="demo">Ver o planner com dados de exemplo ${ic('dir')}</button>`:''}</div>${robo()}
  <nav class="ramos" aria-label="Áreas do planner">${SEC.map(([k,n])=>`<a href="#${k}" data-led="${k}"><span>${ic(k)}</span><span><b>${n}</b><small>${e(sub[k])}</small></span></a>`).join('')}</nav></div>`}
 function fios(){const s=$('#fios');if(!s||!s.clientWidth)return;const b=s.getBoundingClientRect(),r=$('.robo svg').getBoundingClientRect(),R=Math.min(r.width,r.height)*.41,ox=r.left+r.width/2-b.left,oy=r.top+r.height*.44-b.top;
- s.innerHTML=$$('.ramos a').map((a,i)=>{const q=a.getBoundingClientRect(),x=q.left-b.left,y=q.top+q.height/2-b.top,t=(-52+i*21)*Math.PI/180,x0=ox+Math.cos(t)*R,y0=oy+Math.sin(t)*R;return`<path data-f="${a.dataset.led}" d="M${x0} ${y0}C${(x0+x)/2} ${y0} ${(x0+x)/2} ${y} ${x-5} ${y}"/>`}).join('')}
+ s.innerHTML=$$('.ramos a').map((a,i)=>{const q=a.getBoundingClientRect(),x=q.left-b.left,y=q.top+q.height/2-b.top,t=(-54+i*108/(SEC.length-1))*Math.PI/180,x0=ox+Math.cos(t)*R,y0=oy+Math.sin(t)*R;return`<path data-f="${a.dataset.led}" d="M${x0} ${y0}C${(x0+x)/2} ${y0} ${(x0+x)/2} ${y} ${x-5} ${y}"/>`}).join('')}
 
 // ---------- planner ----------
 function mini(ym,sel){const i=D(ym+'-01').getDay(),n=ult(ym),h=hoje();let o='DSTQQSS'.split('').map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(i);
@@ -257,6 +257,19 @@ function viagens(){
  <div class="k4">${kpi(v.data>h?'Falta':'Viagem',v.data>h?pl(dif(h,v.data),'dia','dias'):v.fim>=h?'Agora':'Feita',`${curta(v.data)} a ${curta(v.fim)}`,'dk')}${kpi('Orçamento',R$(o),o?R0(o/n)+' por dia':'a definir')}${kpi('Gasto',R$(g),o?(g<=o?R$(o-g)+' livres':R$(g-o)+' acima'):'sem orçamento','g1')}${kpi('Mala',ml.length?pct(ml.filter(x=>x.done).length,ml.length)+'%':'Vazia',ml.length?`${ml.filter(x=>x.done).length} de ${ml.length} itens prontos`:'use a lista básica','g2')}</div>${v.nota?`<p>${e(v.nota)}</p>`:''}
  <div>${tabs('vt',[['roteiro','Roteiro'],['gastos','Orçamento e gastos'],['mala','O que levar'],['reservas','Reservas']])}</div>${c}`}
 
+// ---------- estante ----------
+const estrelas=x=>`<span class="es" role="group" aria-label="Nota de ${e(x.titulo)}: ${+x.grau?String(x.grau).replace('.',',')+' de 5':'sem nota'}">${[1,2,3,4,5].map(n=>`<button data-a="nota5" data-x="${e(x.id)}|${n}" aria-label="Dar ${pl(n,'estrela','estrelas')}" style="--f:${Math.max(0,Math.min(1,(+x.grau||0)-n+1))*100}%">★</button>`).join('')}</span>`;
+function estante(){
+ const Y=V.ey,f=V.eo,l=L('obra',x=>f==='Tudo'||x.tipo===f),no=L('obra',x=>x.st==='feito'&&x.data?.startsWith(String(Y))),fe=l.filter(x=>x.st==='feito'),an=fe.filter(x=>x.data?.startsWith(String(Y))).sort((a,b)=>b.data.localeCompare(a.data)),nt=an.filter(x=>+x.grau),tp=f==='Tudo'?'Série':f;
+ const sub=x=>[f==='Tudo'&&x.tipo,x.temp&&(/^\d+$/.test(x.temp)?x.temp+'ª temporada':x.temp),x.autor].filter(Boolean).join(', ');
+ const lin=x=>`<div class="li ob">${dt(x.data)}<button class="tx" data-a="ed" data-x="${e(x.id)}">${e(x.titulo)}<small>${e(sub(x))}</small>${x.nota?`<span class="cm">${e(x.nota)}</span>`:''}</button>${estrelas(x)}</div>`;
+ const fila=(t,st,v,q='')=>{const s=l.filter(x=>x.st===st);return card(t,(s.map(x=>li(x,{sub:sub(x),dir:`<button class="lk" data-a="termina" data-x="${e(x.id)}">Terminei</button>`})).join('')||`<p class="mut sm">${v}</p>`)+q,s.length?`<span class="tag">${s.length}</span>`:'')};
+ const q=(n,s,p)=>{const k=no.filter(x=>x.tipo===n).length;return kpi(p,k,k?'em '+Y:'nenhum registro em '+Y,s)};
+ return`<div class="cab"><h1>Estante</h1><div class="r wrap">${nav3('andaest',`<b style="font-weight:600;font-size:18px">${Y}</b>`)}${nv('obra',{tipo:tp,st:'feito',data:'hoje'},f==='Tudo'?'Série, filme ou livro':f,'bt p')}</div></div>
+ <div class="k4">${q('Série','dk','Séries')}${q('Filme','','Filmes')}${q('Livro','g1','Livros')}${kpi('Nota média',nt.length?n1(soma(nt,x=>x.grau)/nt.length):'·',f==='Tudo'?'de 5, em tudo no ano':'de 5, só '+{Série:'séries',Filme:'filmes',Livro:'livros'}[f],'g2')}</div>
+ <div>${tabs('eo',[['Tudo','Tudo'],['Série','Séries'],['Filme','Filmes'],['Livro','Livros']])}</div>
+ <div class="g21">${card('Terminados em '+Y,an.map(lin).join('')||vz('Nada registrado neste ano. Anote o que assistiu ou leu com a data, a nota em estrelas e o que achou.',nv('obra',{tipo:tp,st:'feito',data:'hoje'},'Adicionar','bt p')))}<div class="lado" style="grid-template-columns:minmax(0,1fr)">${fila('Vendo ou lendo agora','agora','Nada em andamento.')}${fila('Quero ver ou ler','quero','Guarde aqui as indicações para depois.',(f==='Tudo'?OBRAS:[f]).map(t=>qk('qo'+OBRAS.indexOf(t),'obra',{tipo:t,st:'quero'},{Série:'Série que quero ver',Filme:'Filme que quero ver',Livro:'Livro que quero ler'}[t])).join(''))}</div></div>`}
+
 // ---------- gráficos ----------
 const teto=m=>{if(m<=0)return 100;const p=10**Math.floor(Math.log10(m));return[1,2,4,5,8,10].map(x=>x*p).find(x=>x>=m)};
 const kk=v=>v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':String(Math.round(v));
@@ -273,7 +286,7 @@ const CH={
 function graf(){$$('[data-ch]').forEach(el=>{const W=Math.round(el.clientWidth);if(!W)return;const[H,s]=CH[el.dataset.ch](el,W);el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${{medidor:el.dataset.v+'% da renda comprometida',ano:'Entradas e saídas por mês',faturas:'Total das próximas seis faturas',reserva:'Total guardado por mês'}[el.dataset.ch]}">${s}</svg>`})}
 
 // ---------- desenhar ----------
-const VW={capa,planner,financas,governanca,faculdade,projetos,viagens};
+const VW={capa,planner,financas,governanca,faculdade,projetos,viagens,estante};
 function render(ja){
  const m=$('#main'),a=document.activeElement,campo=m.contains(a)&&a.matches('input,textarea');
  if(!ja&&campo){sujo=true;return}sujo=false;for(const k in memo)delete memo[k];
@@ -316,10 +329,12 @@ function salva(){
  if(t==='viagem'&&v.fim<v.data||t==='semestre'&&v.ini&&v.fim&&v.fim<v.ini)return er('O fim precisa ser depois do início.');
  if(t==='viagem'&&dif(v.data,v.fim)>119)return er('Uma viagem vai até 120 dias. Divida em duas.');
  if(t==='fixa'&&v.tipo==='entrada')v.card='';
+ if(t==='obra'&&v.st==='feito'&&!v.data)return er('Preencha: Quando terminei.');if(t==='obra'&&v.st!=='feito')v.data='';
  const de=form.de,item={...x,...v,t};form=null;$('#dlg').close();const id=put(item);
  if(t==='proj'&&novo){varios(PASSOS.map((s,i)=>({t:'passo',p:id,titulo:s,ord:i})));V.proj=id;render(true)}
  if(t==='viagem'&&novo){V.via=id;V.vt='roteiro';render(true)}
  if(t==='cartao'&&novo){const l=L('fixa',semCartao);if(l.length&&L('cartao').length===1){varios(l.map(f=>({...f,card:id})));aviso(`${pl(l.length,'conta fixa entrou','contas fixas entraram')} nas faturas deste cartão.`,()=>varios(l))}else if(l.length)aviso(`${pl(l.length,'conta fixa espera','contas fixas esperam')} você escolher o cartão.`)}
+ if(t==='obra'&&v.data){V.ey=+v.data.slice(0,4);if(V.eo!=='Tudo')V.eo=v.tipo;if(V.rota==='estante')render(true)}
  if(de&&um(de))put({...um(de),done:true});
  if(t==='mov'||t==='fixa')aviso('Salvo em '+(t==='mov'?nmes(v.data.slice(0,7)).toLowerCase():'contas fixas')+'.')}
 function busca(){
@@ -339,7 +354,11 @@ const A={
  falta(x){const[id,n]=x.split('|'),m=um(id);put({...m,faltas:Math.max(0,(+m.faltas||0)+ +n)})},
  doc(x){const d=um(x),o=['falta','andamento','pronto'];put({...d,st:o[(o.indexOf(d.st)+1)%3]})},
  etpj(x){const[id,s]=x.split('|');put({...um(id),st:s})},
- destino(x){put({...(um('plano')||{id:'plano',t:'plano'}),titulo:x})},plano(){abre('plano',um('plano')||{id:'plano'},true)},
+ destino(x){put({...(um('plano')||{id:'plano',t:'plano'}),titulo:x})},
+ andaest(n){V.ey+=+n;render(true)},
+ nota5(x){const[id,n]=x.split('|'),o=um(id);put({...o,grau:+o.grau===+n?'':n})},
+ termina(x){const o=um(x);abre('obra',{...o,st:'feito',data:'hoje'})},
+ plano(){abre('plano',um('plano')||{id:'plano'},true)},
  periodo(){const id=`sem-${V.fy}-${V.fs}`;abre('semestre',um(id)||{id},true)},
  comprei(x){const c=um(x);abre('mov',{tipo:'saida',titulo:c.titulo,valor:c.valor,cat:c.cat,data:'hoje',forma:'Pix'},true);if(form)form.de=x},
  modmud(){let n=0;varios(Object.entries(MUDANCA).flatMap(([fase,l])=>l.map(titulo=>({t:'etapa',fase,titulo,ord:n++}))))},
