@@ -161,7 +161,7 @@ const metas=(ano,mes,tit)=>{const l=L('meta',x=>x.ano==ano&&String(x.mes||'')===
 const dom=d=>mais(d,-D(d).getDay());
 function planner(){
  const d=V.d,ym=d.slice(0,7),Y=d.slice(0,4),h=hoje();let tit,c;
- if(V.pv==='ano'){tit=Y;c=metas(Y,'','Metas de '+Y)+`<div class="anos">${[...Array(12)].map((_,i)=>{const y=Y+'-'+p2(i+1);return`<section class="card"><h3><button data-a="irmes" data-x="${y}">${cap(F(y+'-01',{month:'long'}))}</button></h3>${mini(y)}</section>`}).join('')}</div>`}
+ if(V.pv==='ano'){tit=Y;c=`<div class="anos">${[...Array(12)].map((_,i)=>{const y=Y+'-'+p2(i+1);return`<section class="card"><h3><button data-a="irmes" data-x="${y}">${cap(F(y+'-01',{month:'long'}))}</button></h3>${mini(y)}</section>`}).join('')}</div>`+metas(Y,'','Metas de '+Y)}
  if(V.pv==='mes'){tit=nmes(ym);const ini=dom(ym+'-01'),n=Math.ceil((D(ym+'-01').getDay()+ult(ym))/7)*7;let g=DS.map(x=>`<span>${x}</span>`).join('');
   for(let i=0;i<n;i++){const k=mais(ini,i),l=noDia(k);g+=`<div class="cel ${k.slice(0,7)!==ym?'out':''} ${k===h?'hj':''}" data-a="dia" data-x="${k}"><button data-a="dia" data-x="${k}" aria-label="${F(k,{day:'numeric',month:'long'})}">${+k.slice(8)}</button>${l.slice(0,l.length>4?3:4).map(chip).join('')}${l.length>4?`<small class="mut" style="font-size:13px;padding-left:4px">+${l.length-3}</small>`:''}</div>`}
   const pr=[];for(let i=ym===h.slice(0,7)?+h.slice(8):1;i<=ult(ym);i++){const k=dm(ym,i);noDia(k).filter(x=>!x.aula&&!x.ok&&x.k!=='fer'&&!(x.k==='via'&&x.sub==='Viagem')).forEach(x=>pr.push([k,x]))}
